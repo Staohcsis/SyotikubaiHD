@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SCS 松竹梅情報専門学校 | ICT・GAME・DX・余計な機能まで学ぶなら</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/scs-dynamic.css">
+</head>
+<body>
+
+  <!-- オープニング演出（トップページ専用） -->
+  <div id="opOverlay" class="op-overlay" role="dialog" aria-label="オープニング">
+    <button type="button" id="skipOpBtn" class="op-skip ff-en">SKIP &gt;</button>
+    <div class="op-tiles" aria-hidden="true">
+      <div class="op-tile"></div>
+      <div class="op-tile"></div>
+      <div class="op-tile"></div>
+      <div class="op-tile"></div>
+    </div>
+    <div class="op-headline">
+      仕様書の余白に、<em>余計な機能</em>を実装せよ。
+    </div>
+    <p class="op-sub">松竹梅情報専門学校（SCS.ac.jp）｜好きを、グループごと動かす力に。</p>
+  </div>
+
+  <main>
+    <!-- ヒーロー -->
+    <section class="hero-stage">
+      <div class="geo-cluster" aria-hidden="true">
+        <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+      </div>
+
+      <div class="hero-stage__inner">
+        <div>
+          <div class="hero-pill ff-en">SCS.ac.jp ／ 1982年開校（旧・松竹梅電子計算機専門学校）</div>
+          <h1 class="hero-title">好きを学んで、<br><em>余計な機能</em>まで<br>つくりこなす。</h1>
+          <p class="hero-copy">
+            松竹梅情報専門学校（SCS）は、ICT・GAME・組込み・DXを実践で鍛える専門学校です。
+            松竹梅ホールディングス全31法人・機関と直結したカリキュラムで、「頼まれた要件＋α」を形にするエンジニア・クリエイターを育てます。
+          </p>
+
+          <div class="hero-actions">
+            <a href="opencampus/" class="btn-shine btn-shine--red">オープンキャンパス・体験試算へ</a>
+            <a href="courses/" class="btn-shine btn-shine--glass">4つの学科コースを見る</a>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi-card">
+              <div class="kpi-card__val ff-en">72.0%</div>
+              <div class="kpi-card__lbl">松竹梅グループ内 直接就職率</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-card__val ff-en">31</div>
+              <div class="kpi-card__lbl">連携するグループ法人・機関</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-card__val ff-en">400h+</div>
+              <div class="kpi-card__lbl">やり込み設計演習の基準時間</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="visual-frame" style="padding: 0; overflow: hidden;"">
+          <img src="images/scs-hero-campus.jpg" alt="SCS実習風景" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+      </div>
+    </section>
+
+    <!-- クイックバナー帯 -->
+    <div class="banner-dock">
+      <div class="banner-row">
+        <a href="opencampus/" class="banner-tile anim-reveal" style="--d:0ms;">
+          <span class="banner-tile__badge">12月〜2月開催</span>
+          <div class="banner-tile__title">特別オーキャン：AI・ゲーム・過剰機能デバッグ体験</div>
+        </a>
+        <a href="courses/" class="banner-tile anim-reveal" style="--d:80ms;">
+          <span class="banner-tile__badge">学科ラインナップ</span>
+          <div class="banner-tile__title">4学科・専攻比較（過剰開発／宇宙組込み／重厚ゲーム／チクパラDX）</div>
+        </a>
+        <a href="campus/" class="banner-tile anim-reveal" style="--d:160ms;">
+          <span class="banner-tile__badge">独自制度</span>
+          <div class="banner-tile__title">斜め上アイデア奨学金＆笹舟28風・竹茶スティック配布</div>
+        </a>
+        <a href="strengths/" class="banner-tile anim-reveal" style="--d:240ms;">
+          <span class="banner-tile__badge">グループ直結</span>
+          <div class="banner-tile__title">STBテック・SIEI・チクパラと連動する自給自足エコシステム</div>
+        </a>
+      </div>
+    </div>
+
+    <!-- TOPICS -->
+    <section class="scs-sec">
+      <div class="scs-sec__head">
+        <div>
+          <span class="scs-sec__kicker ff-en">Topics</span>
+          <h2 class="scs-sec__title">SCS ニュース＆トピックス</h2>
+        </div>
+        <a href="opencampus/" class="scs-sec__link">イベント・入試案内へ &rarr;</a>
+      </div>
+
+      <div class="grid-3">
+        <article class="rich-card anim-reveal" style="--d:0ms;">
+          <div class="rich-card__media">
+            <img src="images/topic-contest.jpg" alt="全国プログラミング＆やり込み大会" style="width:100%; height:100%; object-fit:cover;">
+          </div>
+          <div class="rich-card__body">
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+              <span class="ff-en" style="font-size:0.76rem; color:#556170; font-weight:700;">2026.12.10</span>
+              <span class="tag tag--red">コンテスト</span>
+            </div>
+            <h3 style="margin:0; font-size:1rem; font-weight:800; line-height:1.5;">
+              【快挙】本校チームが「やり込みボリューム部門」で特別賞！隠し要素3,000個を実装
+            </h3>
+          </div>
+        </article>
+
+        <article class="rich-card anim-reveal" style="--d:90ms;">
+          <div class="rich-card__media">
+            <img src="images/topic-oc.jpg" alt="冬季オープンキャンパス" style="width:100%; height:100%; object-fit:cover;">
+          </div>
+          <div class="rich-card__body">
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+              <span class="ff-en" style="font-size:0.76rem; color:#556170; font-weight:700;">2026.12.01</span>
+              <span class="tag tag--pink">オープンキャンパス</span>
+            </div>
+            <h3 style="margin:0; font-size:1rem; font-weight:800; line-height:1.5;">
+              冬季オープンキャンパス参加申込み受付中！無料送迎＆学食体験付き
+            </h3>
+          </div>
+        </article>
+
+        <article class="rich-card anim-reveal" style="--d:180ms;">
+          <div class="rich-card__media">
+            <img src="images/topic-job.jpg" alt="内定速報" style="width:100%; height:100%; object-fit:cover;">
+          </div>
+          <div class="rich-card__body">
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+              <span class="ff-en" style="font-size:0.76rem; color:#556170; font-weight:700;">2026.11.20</span>
+              <span class="tag tag--green">就職関連</span>
+            </div>
+            <h3 style="margin:0; font-size:1rem; font-weight:800; line-height:1.5;">
+              【内定速報】STBテック・STBソリューションズ・チクパラ企画室へ多数内定！
+            </h3>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3つの強みダイジェスト -->
+    <section class="scs-sec">
+      <div class="scs-sec__head">
+        <div>
+          <span class="scs-sec__kicker ff-en">Dream &amp; Craft</span>
+          <h2 class="scs-sec__title">好きが確かな技術に変わる3つの理由</h2>
+        </div>
+        <a href="strengths/" class="scs-sec__link">資格・就職・実践力の詳細へ &rarr;</a>
+      </div>
+
+      <div class="grid-3">
+        <div class="rich-card anim-reveal" style="--d:0ms;">
+          <div class="rich-card__body">
+            <div class="ff-en" style="font-size:0.78rem; font-weight:900; color:var(--scs-gold); margin-bottom:6px;">01 / LICENSE</div>
+            <h3 style="margin:0 0 10px; font-size:1.2rem; font-weight:900; color:var(--scs-navy);">資格力・仕様設計力</h3>
+            <p style="margin:0; font-size:0.9rem; color:var(--scs-muted);">
+              情報処理・ネットワーク・セキュリティの基礎を徹底し、辞書のように分厚い仕様書・取扱説明書も迷わず書き切る論理力を養います。
+            </p>
+          </div>
+        </div>
+
+        <div class="rich-card anim-reveal" style="--d:90ms;">
+          <div class="rich-card__body">
+            <div class="ff-en" style="font-size:0.78rem; font-weight:900; color:var(--scs-gold); margin-bottom:6px;">02 / EMPLOYMENT</div>
+            <h3 style="margin:0 0 10px; font-size:1.2rem; font-weight:900; color:var(--scs-navy);">グループ直結の就職力</h3>
+            <p style="margin:0; font-size:0.9rem; color:var(--scs-muted);">
+              STBテック、STBソリューションズ、SIEI、松竹梅商事など、グループ各社の現場課題を在学中から扱い、即戦力として送り出します。
+            </p>
+          </div>
+        </div>
+
+        <div class="rich-card anim-reveal" style="--d:180ms;">
+          <div class="rich-card__body">
+            <div class="ff-en" style="font-size:0.78rem; font-weight:900; color:var(--scs-gold); margin-bottom:6px;">03 / PRACTICE</div>
+            <h3 style="margin:0 0 10px; font-size:1.2rem; font-weight:900; color:var(--scs-navy);">やり抜く実践力</h3>
+            <p style="margin:0; font-size:0.9rem; color:var(--scs-muted);">
+              「動くものを作る」だけでなく、例外処理・演出・遊び心まで作り込む演習を実施。卒業制作の評価次第で奨学金返済免除のチャンスも。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 学科コースダイジェスト -->
+    <section class="scs-sec">
+      <div class="scs-sec__head">
+        <div>
+          <span class="scs-sec__kicker ff-en">Courses</span>
+          <h2 class="scs-sec__title">ICT・GAME・DXに興味があればOK！学科コース案内</h2>
+        </div>
+        <a href="courses/" class="scs-sec__link">全4学科・カリキュラム詳細へ &rarr;</a>
+      </div>
+
+      <div class="grid-3">
+        <article class="course-box course-box--univ anim-reveal" style="--d:0ms;">
+          <div class="course-box__head">
+            <small>大規模設計とビジネス力を極める</small>
+            <h3>高度情報システム・<br>過剰開発学科</h3>
+          </div>
+          <div class="course-box__body">
+            <p class="course-box__jobs">システムアーキテクト / プロジェクトマネージャ / データアナリスト</p>
+            <ul class="course-box__list">
+              <li><span class="tag tag--gold">4年制</span> STBテック・STBソリューションズ直結の過剰機能設計演習</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="course-box course-box--sys anim-reveal" style="--d:90ms;">
+          <div class="course-box__head">
+            <small>ハードウェアと店舗DXを支える</small>
+            <h3>宇宙組込み・<br>チクパラDX分野</h3>
+          </div>
+          <div class="course-box__body">
+            <p class="course-box__jobs">組込みエンジニア / 店舗DX企画 / インフラ・IoTエンジニア</p>
+            <ul class="course-box__list">
+              <li><span class="tag tag--green">3年制</span> 宇宙・組込みハードウェア工学科</li>
+              <li><span class="tag tag--blue">2年制</span> チクパラ・リテールDX＆珍品企画学科</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="course-box course-box--game anim-reveal" style="--d:180ms;">
+          <div class="course-box__head">
+            <small>「面白さ」とやり込み要素を設計する</small>
+            <h3>重厚ゲーム・<br>やり込みクリエイター学科</h3>
+          </div>
+          <div class="course-box__body">
+            <p class="course-box__jobs">ゲームプランナー / ゲームプログラマ / 演出・ツール開発</p>
+            <ul class="course-box__list">
+              <li><span class="tag tag--red">3年制</span> SIEI連携・400時間超のやり込み構造を学ぶ</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/scs-motion.js"></script>
+</body>
+</html>

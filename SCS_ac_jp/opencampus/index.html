@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>オープンキャンパス・入試情報 | SCS 松竹梅情報専門学校</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/scs-dynamic.css">
+</head>
+<body>
+
+  <main>
+    <section class="sub-hero">
+      <div class="sub-hero__inner">
+        <nav class="breadcrumb" aria-label="パンくずリスト">
+          <a href="../../">松竹梅HD TOP</a>
+          <span>&gt;</span>
+          <a href="../">SCS TOP</a>
+          <span>&gt;</span>
+          <span>オープンキャンパス・入試情報</span>
+        </nav>
+        <h1>オープンキャンパス・入試情報</h1>
+        <p>
+          実際の実習室でプログラミング・組込み・ゲーム制作・店舗DXを体験できるオープンキャンパスと、
+          入学選考のご案内です。まずは下の体験プラン試算から気になる実習をチェックしてみてください。
+        </p>
+      </div>
+    </section>
+
+    <!-- 体験プラン試算シミュレーター -->
+    <section class="scs-sec">
+      <div class="scs-sec__head">
+        <div>
+          <span class="scs-sec__kicker ff-en">Trial Simulator</span>
+          <h2 class="scs-sec__title">オープンキャンパス 体験プラン試算</h2>
+        </div>
+        <a href="../courses/" class="scs-sec__link">4学科の違いを確認する &rarr;</a>
+      </div>
+
+      <div class="sim-panel">
+        <div>
+          <div class="field">
+            <label for="simMajor">希望する学科</label>
+            <select id="simMajor">
+              <option value="高度情報システム・過剰開発学科（4年制）">高度情報システム・過剰開発学科（4年制）</option>
+              <option value="宇宙・組込みハードウェア工学科（3年制）">宇宙・組込みハードウェア工学科（3年制）</option>
+              <option value="重厚ゲーム・やり込みクリエイター学科（3年制）">重厚ゲーム・やり込みクリエイター学科（3年制）</option>
+              <option value="チクパラ・リテールDX＆珍品企画学科（2年制）">チクパラ・リテールDX＆珍品企画学科（2年制）</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="simMove">参加・交通サポート区分</label>
+            <select id="simMove">
+              <option value="札幌市内・近郊アクセス">札幌市内・近郊アクセス</option>
+              <option value="道内各地 無料送迎バス利用">道内各地 無料送迎バス利用</option>
+              <option value="オンライン参加">オンライン参加</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="simName">お名前（試算表示用・任意）</label>
+            <input id="simName" type="text" placeholder="例：松竹梅 太郎">
+          </div>
+
+          <button type="button" id="simRunBtn" class="btn-shine btn-shine--red">体験プランを試算する</button>
+        </div>
+
+        <div id="simOutput" class="sim-output">
+          <p style="margin:0 0 8px; font-weight:900; color:var(--scs-navy);">体験プラン表示エリア</p>
+          <p style="margin:0; font-size:0.9rem; color:var(--scs-muted);">
+            左の項目を選択して「体験プランを試算する」を押すと、学科別の体験実習内容とサポート特典が表示されます。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 入試区分・スケジュール -->
+    <section id="admission" class="scs-sec">
+      <div class="scs-sec__head">
+        <div>
+          <span class="scs-sec__kicker ff-en">Admissions</span>
+          <h2 class="scs-sec__title">主な入試区分・出願の流れ</h2>
+        </div>
+        <a href="../../IRRecruit/" class="scs-sec__link">松竹梅HD 採用・案内へ &rarr;</a>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>入試区分</th>
+              <th>対象</th>
+              <th>主な選考方法</th>
+              <th>特徴・特典</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>AO入学（総合型）</strong></td>
+              <td>高等学校卒業見込者・既卒者</td>
+              <td>面談・課題または作品プレゼン</td>
+              <td>早期進路決定・入学前プレ演習参加可能</td>
+            </tr>
+            <tr>
+              <td><strong>学校推薦型選抜</strong></td>
+              <td>高等学校長推薦・自己推薦</td>
+              <td>書類選考・面接</td>
+              <td>出願手続きの簡略化・指定校／一般枠あり</td>
+            </tr>
+            <tr>
+              <td><strong>一般選抜</strong></td>
+              <td>全志願者</td>
+              <td>基礎適性検査・面接</td>
+              <td>複数学科の併願相談に対応</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/scs-motion.js"></script>
+</body>
+</html>

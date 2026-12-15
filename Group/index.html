@@ -186,6 +186,37 @@
       line-height: 1.65;
     }
 
+    .corp-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 8px;
+    }
+    .corp-site-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--stb-green);
+      color: #fff;
+      text-decoration: none;
+      border: 1px solid var(--stb-green);
+    }
+    .corp-site-link:hover {
+      background: var(--stb-red);
+      border-color: var(--stb-red);
+      color: #fff;
+    }
+    .corp-modal-actions {
+      margin-top: 18px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
     /* UMEGA特集 */
     .umega-box {
       background: #fff;
@@ -253,6 +284,9 @@
         <dd id="modalCorpSynergy"></dd>
       </dl>
       <div id="modalCorpNote" class="corp-modal-note"></div>
+      <div id="modalCorpActions" class="corp-modal-actions" style="display:none;">
+        <a id="modalCorpSiteBtn" class="corp-site-link" href="#">公式ホームページへ &rarr;</a>
+      </div>
     </div>
   </div>
 
@@ -567,7 +601,8 @@
         founded: "1982年に「松竹梅電子計算機専門学校」として開校し、2012年に現校名へ改称したグループ人材育成の要。",
         flagship: "情報システム・プログラミング・組込み・ゲーム開発などの実践教育と、独自課題制作。",
         synergy: "卒業生がSTBテックやSTBソリューションズ、STBインタラクティブ・エンタテインメントなどで活躍。",
-        note: "「技術者がいないなら学校を作る」という創業者の決断から生まれた象徴的な教育機関。"
+        note: "「技術者がいないなら学校を作る」という創業者の決断から生まれた象徴的な教育機関。",
+        siteUrl: "../SCS_ac_jp/"
       },
       {
         seg: "金融・警備・気象・医療・教育・財団",
@@ -615,6 +650,16 @@
       modalBackdrop.setAttribute("aria-hidden", "false");
       document.body.style.overflow = "hidden";
       modalCloseBtn.focus();
+
+      const modalActions = document.getElementById("modalCorpActions");
+      const modalSiteBtn = document.getElementById("modalCorpSiteBtn");
+      if (corp.siteUrl) {
+        modalSiteBtn.href = corp.siteUrl;
+        modalActions.style.display = "flex";
+      } else {
+        modalSiteBtn.removeAttribute("href");
+        modalActions.style.display = "none";
+      }
     }
 
     function closeCorpModal() {
@@ -670,9 +715,18 @@
           <div class="corp-seg">${c.seg}</div>
           <div class="corp-name">${c.name}</div>
           <p class="corp-desc">${c.desc}</p>
-          <span class="corp-more">詳細を見る &rarr;</span>
+          <div class="corp-card-foot">
+            ${c.siteUrl ? `<a href="${c.siteUrl}" class="corp-site-link" data-site-link="true">公式HPへ &rarr;</a>` : `<span></span>`}
+            <span class="corp-more">詳細を見る &rarr;</span>
+          </div>
         </article>
       `).join("");
+
+      gridEl.querySelectorAll(".corp-site-link[data-site-link]").forEach(link => {
+        link.addEventListener("click", (e) => {
+          e.stopPropagation();
+        });
+      });
 
       gridEl.querySelectorAll(".corp-card").forEach(card => {
         const corp = filtered[Number(card.dataset.corpIndex)];

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>キャンパスライフ＆独自制度 | SCS 松竹梅情報専門学校</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/scs-dynamic.css">
+</head>
+<body>
+
+  <main>
+    <section class="sub-hero">
+      <div class="sub-hero__inner">
+        <nav class="breadcrumb" aria-label="パンくずリスト">
+          <a href="../../">松竹梅HD TOP</a>
+          <span>&gt;</span>
+          <a href="../">SCS TOP</a>
+          <span>&gt;</span>
+          <span>キャンパスライフ＆独自制度</span>
+        </nav>
+        <h1>キャンパスライフ＆独自制度</h1>
+        <p>
+          札幌中心部の実習環境、松竹梅グループならではのユニークな学内サポート、
+          そして挑戦を後押しする奨学金・健康管理体制をご紹介します。
+        </p>
+      </div>
+    </section>
+
+    <!-- キャンパス＆制度カード -->
+    <section class="scs-sec">
+      <div class="scs-sec__head">
+        <div>
+          <span class="scs-sec__kicker ff-en">Campus &amp; Benefits</span>
+          <h2 class="scs-sec__title">学びと挑戦を支えるSCSの環境・制度</h2>
+        </div>
+        <a href="../opencampus/" class="scs-sec__link">オープンキャンパスで体感する &rarr;</a>
+      </div>
+
+      <div class="grid-3">
+        <article class="rich-card anim-reveal" style="--d:0ms;">
+          <div class="rich-card__media">
+            <img src="../images/campus-tea.jpg" alt="学食＆リフレッシュラウンジ" style="width:100%; height:100%; object-fit:cover;">
+          </div>
+          <div class="rich-card__body">
+            <span class="tag tag--green" style="margin-bottom:8px;">CAMPUS LIFE</span>
+            <h3 style="margin:0 0 8px; font-size:1.15rem; font-weight:900; color:var(--scs-navy);">笹舟28風・竹茶ブレイク</h3>
+            <p style="margin:0; font-size:0.9rem; color:var(--scs-muted);">
+              長時間のコーディングやデバッグの合間にほっと一息。学内ラウンジではグループ連動の竹茶スティックや軽食を用意しています。
+            </p>
+          </div>
+        </article>
+
+        <article class="rich-card anim-reveal" style="--d:90ms;">
+          <div class="rich-card__media">
+            <img src="../images/campus-scholarship.jpg" alt="斜め上アイデア奨学金" style="width:100%; height:100%; object-fit:cover;">
+          </div>
+          <div class="rich-card__body">
+            <span class="tag tag--gold" style="margin-bottom:8px;">SCHOLARSHIP</span>
+            <h3 style="margin:0 0 8px; font-size:1.15rem; font-weight:900; color:var(--scs-navy);">斜め上アイデア奨学金・免除制度</h3>
+            <p style="margin:0; font-size:0.9rem; color:var(--scs-muted);">
+              独自の着眼点や卒業制作の完成度が審査基準を満たした場合、学費・奨学金返済の優遇を受けられる独自支援制度を設けています。
+            </p>
+          </div>
+        </article>
+
+        <article class="rich-card anim-reveal" style="--d:180ms;">
+          <div class="rich-card__media">
+              <img src="../images/campus-health.jpg" alt="グループ医療連携の健康管理" style="width:100%; height:100%; object-fit:cover;">
+          </div>
+          <div class="rich-card__body">
+            <span class="tag tag--purple" style="margin-bottom:8px;">HEALTH CARE</span>
+            <h3 style="margin:0 0 8px; font-size:1.15rem; font-weight:900; color:var(--scs-navy);">グループ医療連携の健康管理</h3>
+            <p style="margin:0; font-size:0.9rem; color:var(--scs-muted);">
+              医療法人社団 松竹梅会と連携し、眼精疲労・姿勢・睡眠リズムなどクリエイターやエンジニアに多い体調面の相談体制を整えています。
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 1日のスケジュール例（タブ切替） -->
+    <section class="scs-sec">
+      <div class="scs-sec__head">
+        <div>
+          <span class="scs-sec__kicker ff-en">Daily Flow</span>
+          <h2 class="scs-sec__title">学生の1日スケジュール例</h2>
+        </div>
+      </div>
+
+      <div class="tab-bar" role="tablist" aria-label="スケジュール例">
+        <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab-group="schedule" data-tab-target="sched-dev">
+          システム・過剰開発（平日）
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab-group="schedule" data-tab-target="sched-game">
+          ゲーム・やり込み制作（制作期）
+        </button>
+      </div>
+
+      <div id="sched-dev" class="tab-panel is-active" data-tab-group="schedule" role="tabpanel">
+        <table class="data-table">
+          <thead>
+            <tr><th>時間帯</th><th>内容</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>09:10〜10:40</td><td>1限：アーキテクチャ設計・資格対策講義</td></tr>
+            <tr><td>10:50〜12:20</td><td>2限：コードレビュー＆例外処理演習</td></tr>
+            <tr><td>12:20〜13:10</td><td>昼休み：学食・ラウンジで休憩</td></tr>
+            <tr><td>13:10〜16:20</td><td>3〜4限：グループ連携プロジェクト開発（＋α機能設計）</td></tr>
+            <tr><td>16:30〜</td><td>自主制作ラボ・質問タイム（任意参加）</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div id="sched-game" class="tab-panel" data-tab-group="schedule" role="tabpanel">
+        <table class="data-table">
+          <thead>
+            <tr><th>時間帯</th><th>内容</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>09:10〜12:20</td><td>午前の部：レベルデザイン・イベントフラグ設計・実装</td></tr>
+            <tr><td>12:20〜13:10</td><td>昼休み：リフレッシュ＆プレイテスト共有</td></tr>
+            <tr><td>13:10〜16:20</td><td>午後の部：チームプレイテスト・やり込み要素のチューニング</td></tr>
+            <tr><td>16:30〜</td><td>デバッグ＆ドキュメント整理（無理のないペース配分を推奨）</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/scs-motion.js"></script>
+</body>
+</html>
