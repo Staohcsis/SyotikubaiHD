@@ -105,6 +105,16 @@
       .news-row { grid-template-columns: 1fr; gap: 6px; }
       .pickup-grid { grid-template-columns: 1fr; }
     }
+    @media (max-width: 640px) {
+      .hero-main { min-height: 0; }
+      .hero-content { padding: 48px 16px; }
+      .hero-catch { font-size: clamp(1.85rem, 8vw, 2.5rem); }
+      .hero-sub { font-size: 0.94rem; }
+      .hero-actions { gap: 10px; }
+      .hero-actions a { width: 100%; justify-content: center; text-align: center; }
+      .news-row { padding: 14px 4px; }
+      .pickup-card .img-slot { height: 190px; }
+    }
   </style>
 </head>
 <body>

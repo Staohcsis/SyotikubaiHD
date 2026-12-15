@@ -417,6 +417,31 @@
       .eco-arrow { transform: rotate(90deg); }
       summary.history-chapter-summary { flex-direction: column; align-items: flex-start; }
     }
+    @media (max-width: 640px) {
+      .sub-nav { top: var(--header-height); }
+      .sub-nav-list {
+        flex-wrap: nowrap;
+        gap: 8px 20px;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        white-space: nowrap;
+        padding: 12px 0;
+        scrollbar-width: thin;
+      }
+      .book-card { padding: 24px 18px; gap: 24px; }
+      .history-chapter-body { padding: 18px 14px; }
+      .history-item { padding: 16px 14px; }
+      .history-timeline { padding-left: 22px; }
+      .history-item::before { left: -30px; }
+      .table-overview,
+      .table-overview tbody,
+      .table-overview tr,
+      .table-overview th,
+      .table-overview td { display: block; width: 100%; }
+      .table-overview tr { border-bottom: 1px solid var(--stb-border); }
+      .table-overview th,
+      .table-overview td { padding: 10px 14px; }
+    }
   </style>
 </head>
 <body>

@@ -19,7 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
           </div>
         </a>
 
-        <nav class="global-nav">
+        <nav id="globalNav" class="global-nav" aria-label="メインナビゲーション">
           <div class="nav-item">
             <a href="${basePath}" class="nav-link ${isNestedPage ? '' : 'active'}">トップ</a>
           </div>
@@ -128,11 +128,13 @@ document.addEventListener("DOMContentLoaded", () => {
           <div class="nav-item">
             <a href="${basePath}IRRecruit/" class="nav-link ${currentPage === 'IRRecruit' ? 'active' : ''}">IR・採用情報</a>
           </div>
+          <a href="https://mamazon.seatail.net/store/3db18d6a-d2da-4d56-b979-879444555e99" class="mobile-nav-store">Mamazon公式ストアへ →</a>
         </nav>
 
         <div class="header-utils">
           <a href="https://mamazon.seatail.net/store/3db18d6a-d2da-4d56-b979-879444555e99" class="btn-mamazon-header">Mamazon公式ストア</a>
         </div>
+        <button type="button" class="mobile-menu-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="globalNav">☰</button>
       </div>
     </header>
   `;
@@ -192,6 +194,41 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.body.insertAdjacentHTML("afterbegin", headerHTML);
   document.body.insertAdjacentHTML("beforeend", footerHTML);
+
+  const globalNav = document.getElementById("globalNav");
+  const menuToggle = document.querySelector(".mobile-menu-toggle");
+  const siteHeader = document.querySelector(".site-header");
+  const setMenuOpen = (isOpen) => {
+    if (!globalNav || !menuToggle) return;
+    globalNav.classList.toggle("is-open", isOpen);
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.setAttribute("aria-label", isOpen ? "メニューを閉じる" : "メニューを開く");
+    menuToggle.textContent = isOpen ? "×" : "☰";
+  };
+
+  if (globalNav && menuToggle) {
+    menuToggle.addEventListener("click", () => {
+      setMenuOpen(menuToggle.getAttribute("aria-expanded") !== "true");
+    });
+    globalNav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setMenuOpen(false));
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
+        setMenuOpen(false);
+        menuToggle.focus();
+      }
+    });
+    document.addEventListener("click", (event) => {
+      if (menuToggle.getAttribute("aria-expanded") === "true" && !siteHeader.contains(event.target)) {
+        setMenuOpen(false);
+      }
+    });
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 960) setMenuOpen(false);
+    });
+  }
+
   addFavicon(`${basePath}images/STDLogo.png`, "icon", "32x32");
   addFavicon(`${basePath}images/STDLogo.png`, "icon", "192x192");
   addFavicon(`${basePath}images/STDLogo.png`, "apple-touch-icon");

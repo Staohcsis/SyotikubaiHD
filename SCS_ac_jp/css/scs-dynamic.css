@@ -1081,4 +1081,9 @@ button {
 
 @media (max-width: 560px) {
   .banner-row, .kpi-strip, .scs-footer__grid { grid-template-columns: 1fr; }
+  .scs-footer__main > div,
+  .scs-footer__grid { min-width: 0; }
+  .scs-footer .scs-logo > span:last-child { min-width: 0; }
+  .scs-footer .scs-logo__sub,
+  .scs-footer__addr { overflow-wrap: anywhere; }
 }

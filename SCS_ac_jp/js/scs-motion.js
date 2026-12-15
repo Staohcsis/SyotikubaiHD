@@ -77,7 +77,7 @@
             <a href="${basePath}../IRRecruit/" class="pill-btn pill-btn--ghost">資料請求・採用</a>
           </div>
 
-          <button type="button" id="openDrawerBtn" class="burger-btn" aria-label="メニューを開く">☰</button>
+          <button type="button" id="openDrawerBtn" class="burger-btn" aria-label="メニューを開く" aria-expanded="false" aria-controls="mobileDrawer">☰</button>
         </div>
       </header>
     `;
@@ -190,15 +190,33 @@
     const drawer = document.getElementById('mobileDrawer');
     const openBtn = document.getElementById('openDrawerBtn');
     const closeBtn = document.getElementById('closeDrawerBtn');
+    const closeDrawer = () => {
+      if (!drawer || !openBtn) return;
+      drawer.classList.remove('is-open');
+      openBtn.setAttribute('aria-expanded', 'false');
+      openBtn.setAttribute('aria-label', 'メニューを開く');
+    };
     if (drawer && openBtn) {
-      openBtn.addEventListener('click', () => drawer.classList.add('is-open'));
+      openBtn.addEventListener('click', () => {
+        const isOpen = drawer.classList.toggle('is-open');
+        openBtn.setAttribute('aria-expanded', String(isOpen));
+        openBtn.setAttribute('aria-label', isOpen ? 'メニューを閉じる' : 'メニューを開く');
+      });
     }
     if (drawer && closeBtn) {
-      closeBtn.addEventListener('click', () => drawer.classList.remove('is-open'));
+      closeBtn.addEventListener('click', closeDrawer);
     }
     if (drawer) {
       drawer.querySelectorAll('a').forEach((link) => {
-        link.addEventListener('click', () => drawer.classList.remove('is-open'));
+        link.addEventListener('click', closeDrawer);
+      });
+    }
+    if (drawer && openBtn) {
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && drawer.classList.contains('is-open')) {
+          closeDrawer();
+          openBtn.focus();
+        }
       });
     }
 
