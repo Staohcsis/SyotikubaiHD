@@ -10,7 +10,7 @@
       position: relative;
       background: var(--stb-green-dark);
       color: #fff;
-      min-height: 600px;
+      aspect-ratio: 16 / 9;
       display: flex;
       align-items: center;
       overflow: hidden;
@@ -20,7 +20,14 @@
       inset: 0;
       opacity: 0.45;
     }
-    .hero-bg img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-bg video,
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      display: block;
+    }
     .hero-overlay {
       position: absolute;
       inset: 0;
@@ -123,8 +130,10 @@
   <section class="hero-main">
     <div class="hero-bg img-slot">
       <!-- ▼ 画像貼り付け位置①：バス・黒塗り・ロケット・ビル群のメインキービジュアル -->
-      <img src="images/hero-main.jpg" alt="松竹梅ホールディングス グループイメージ" onerror="this.style.display='none'">
-      <div class="img-slot-label">[メインビジュアル配置枠: images/hero-main.jpg]<br>バス・黒塗り・ロケット・ビル群の合成画像を配置</div>
+      <video id="hero-video" autoplay loop muted playsinline poster="images/hero-main.jpg">
+        <source src="images/Video_1.mp4" type="video/mp4">
+        <img src="images/hero-main.jpg" alt="松竹梅ホールディングス グループイメージ">
+      </video>
     </div>
     <div class="hero-overlay"></div>
 
@@ -237,5 +246,15 @@
   </section>
 
   <script src="js/common.js"></script>
+<script>
+  const heroVideo = document.getElementById('hero-video');
+  const heroMain = document.querySelector('.hero-main');
+
+  heroVideo.addEventListener('loadedmetadata', () => {
+    if (heroVideo.videoWidth && heroVideo.videoHeight) {
+      heroMain.style.aspectRatio = `${heroVideo.videoWidth} / ${heroVideo.videoHeight}`;
+    }
+  });
+</script>
 </body>
 </html>
