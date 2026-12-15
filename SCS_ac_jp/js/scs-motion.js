@@ -130,6 +130,33 @@
     document.body.insertAdjacentHTML('afterbegin', progressHTML + headerHTML);
     document.body.insertAdjacentHTML('beforeend', footerHTML);
 
+    const pageLoader = document.getElementById('scsPageLoader');
+    if (pageLoader) {
+      const startedAt = performance.now();
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const minimumVisibleTime = prefersReducedMotion ? 0 : 450;
+      let isHiding = false;
+      let fallbackTimer;
+
+      const hidePageLoader = () => {
+        if (isHiding) return;
+        isHiding = true;
+        window.clearTimeout(fallbackTimer);
+        const delay = Math.max(0, minimumVisibleTime - (performance.now() - startedAt));
+        window.setTimeout(() => {
+          pageLoader.classList.add('is-hidden');
+          pageLoader.setAttribute('aria-hidden', 'true');
+        }, delay);
+      };
+
+      fallbackTimer = window.setTimeout(hidePageLoader, 5000);
+      if (document.readyState === 'complete') {
+        hidePageLoader();
+      } else {
+        window.addEventListener('load', hidePageLoader, { once: true });
+      }
+    }
+
     // 4. スクロール進捗（CSS Scroll-driven Animations非対応ブラウザ向けフォールバック）
     const progressBar = document.getElementById('scrollProgressBar');
     if (progressBar && !CSS.supports('animation-timeline: scroll()')) {

@@ -43,6 +43,58 @@ body {
   overflow-x: hidden;
 }
 
+.scs-page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at center, var(--scs-green) 0%, var(--scs-navy) 74%);
+  color: #fff;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.scs-page-loader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.scs-page-loader__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+}
+
+.scs-page-loader__spinner {
+  width: 52px;
+  height: 52px;
+  border: 3px solid rgba(255, 216, 117, 0.28);
+  border-top-color: #ffd875;
+  border-radius: 50%;
+  animation: scs-loader-spin 0.9s linear infinite;
+}
+
+.scs-page-loader__name {
+  font-weight: 900;
+  letter-spacing: 0.06em;
+}
+
+.scs-page-loader__message {
+  color: #ffd875;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+}
+
+@keyframes scs-loader-spin {
+  to { transform: rotate(360deg); }
+}
+
 a {
   color: inherit;
   text-decoration: none;
@@ -155,6 +207,8 @@ button {
     transition: none !important;
   }
   .op-overlay { display: none !important; }
+  .scs-page-loader { transition: none; }
+  .scs-page-loader__spinner, .drawer.is-open { animation: none; }
 }
 
 /* ===== オープニング演出 ===== */

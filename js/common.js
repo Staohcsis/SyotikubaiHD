@@ -192,8 +192,46 @@ document.addEventListener("DOMContentLoaded", () => {
     </footer>
   `;
 
+  const pageLoaderHTML = `
+    <div id="pageLoader" class="page-loader" role="status" aria-live="polite">
+      <div class="page-loader-content">
+        <span class="page-loader-spinner" aria-hidden="true"></span>
+        <strong class="page-loader-name">松竹梅ホールディングス</strong>
+        <span class="page-loader-message">ページを読み込み中...</span>
+      </div>
+    </div>
+  `;
+
   document.body.insertAdjacentHTML("afterbegin", headerHTML);
+  document.body.insertAdjacentHTML("afterbegin", pageLoaderHTML);
   document.body.insertAdjacentHTML("beforeend", footerHTML);
+
+  const pageLoader = document.getElementById("pageLoader");
+  if (pageLoader) {
+    const startedAt = performance.now();
+    const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const minimumVisibleTime = prefersReducedMotion ? 0 : 450;
+    let isHiding = false;
+    let fallbackTimer;
+
+    const hidePageLoader = () => {
+      if (isHiding) return;
+      isHiding = true;
+      window.clearTimeout(fallbackTimer);
+      const delay = Math.max(0, minimumVisibleTime - (performance.now() - startedAt));
+      window.setTimeout(() => {
+        pageLoader.classList.add("is-hidden");
+        pageLoader.setAttribute("aria-hidden", "true");
+      }, delay);
+    };
+
+    fallbackTimer = window.setTimeout(hidePageLoader, 5000);
+    if (document.readyState === "complete") {
+      hidePageLoader();
+    } else {
+      window.addEventListener("load", hidePageLoader, { once: true });
+    }
+  }
 
   const globalNav = document.getElementById("globalNav");
   const menuToggle = document.querySelector(".mobile-menu-toggle");

@@ -58,6 +58,67 @@ img { max-width: 100%; display: block; }
   line-height: 1.5;
 }
 
+/* ===== ページ読み込み表示 ===== */
+.page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at center, var(--stb-green) 0%, var(--stb-green-dark) 72%);
+  color: #fff;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+.page-loader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.page-loader-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+}
+.page-loader-spinner {
+  width: 52px;
+  height: 52px;
+  border: 3px solid rgba(226, 199, 133, 0.3);
+  border-top-color: var(--stb-gold-light);
+  border-radius: 50%;
+  animation: stb-loader-spin 0.9s linear infinite;
+}
+.page-loader-name {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.page-loader-message {
+  color: var(--stb-gold-light);
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+}
+@keyframes stb-loader-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes stb-mobile-menu-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes stb-modal-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes stb-modal-panel-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
 /* ===== Sony風メガメニュー搭載ヘッダー ===== */
 .site-header {
   position: fixed;
@@ -358,6 +419,7 @@ img { max-width: 100%; display: block; }
     overflow-y: auto;
     background: var(--stb-green-dark);
     border-top: 1px solid rgba(226, 199, 133, 0.35);
+    animation: stb-mobile-menu-in 0.24s ease-out both;
   }
   .global-nav.is-open .nav-item {
     display: block;
@@ -416,4 +478,12 @@ img { max-width: 100%; display: block; }
   .container { padding-right: 14px; padding-left: 14px; }
   .section { padding: 44px 0; }
   .btn-primary, .btn-gold { justify-content: center; width: 100%; padding: 12px 16px; text-align: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-loader { transition: none; }
+  .page-loader-spinner,
+  .global-nav.is-open,
+  .corp-modal-backdrop.is-open,
+  .corp-modal { animation: none; }
 }
