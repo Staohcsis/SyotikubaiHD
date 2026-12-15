@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>事業・全31法人一覧 | 松竹梅ホールディングス株式会社</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .filter-bar {
+      background: #fff;
+      padding: 24px;
+      border: 1px solid var(--stb-border);
+      margin-bottom: 32px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 0.95rem;
+      border: 1px solid #ccc;
+      margin-bottom: 16px;
+    }
+    .seg-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .seg-btn {
+      padding: 7px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border: 1px solid var(--stb-green);
+      background: #fff;
+      color: var(--stb-green);
+      cursor: pointer;
+    }
+    .seg-btn.active, .seg-btn:hover {
+      background: var(--stb-green);
+      color: #fff;
+    }
+    .corp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 20px;
+    }
+    .corp-card {
+      background: #fff;
+      border: 1px solid var(--stb-border);
+      border-top: 4px solid var(--stb-green);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .corp-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+      border-top-color: var(--stb-red);
+    }
+    .corp-card:focus-visible {
+      outline: 2px solid var(--stb-green);
+      outline-offset: 2px;
+    }
+    .corp-seg {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--stb-gold);
+      background: var(--stb-green-dark);
+      display: inline-block;
+      padding: 2px 8px;
+      margin-bottom: 10px;
+      align-self: flex-start;
+    }
+    .corp-name {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--stb-green);
+      margin-bottom: 8px;
+    }
+    .corp-desc {
+      font-size: 0.86rem;
+      color: var(--stb-gray);
+      flex: 1;
+      margin-bottom: 14px;
+    }
+    .corp-more {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--stb-green);
+      align-self: flex-end;
+      border-bottom: 1px solid currentColor;
+      padding-bottom: 1px;
+    }
+
+    /* モーダル */
+    .corp-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(6, 31, 18, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .corp-modal-backdrop.is-open {
+      display: flex;
+    }
+    .corp-modal {
+      width: 100%;
+      max-width: 680px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #fff;
+      border: 2px solid var(--stb-green);
+      border-top: 6px solid var(--stb-red);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      padding: 28px 32px;
+      position: relative;
+    }
+    .corp-modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--stb-border);
+      margin-bottom: 20px;
+    }
+    .corp-modal-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--stb-green);
+      margin: 6px 0 0;
+    }
+    .corp-modal-close {
+      background: #f4f7f5;
+      border: 1px solid var(--stb-border);
+      color: var(--stb-text);
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .corp-modal-close:hover {
+      background: var(--stb-green);
+      color: #fff;
+      border-color: var(--stb-green);
+    }
+    .corp-modal-lead {
+      font-size: 0.94rem;
+      color: var(--stb-text);
+      line-height: 1.75;
+      margin-bottom: 20px;
+    }
+    .corp-modal-dl {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 12px 16px;
+      background: #f8faf9;
+      border: 1px solid var(--stb-border);
+      padding: 18px 20px;
+      margin: 0;
+    }
+    .corp-modal-dl dt {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--stb-green);
+    }
+    .corp-modal-dl dd {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--stb-text);
+      line-height: 1.65;
+    }
+    .corp-modal-note {
+      margin-top: 18px;
+      padding: 14px 18px;
+      background: #fdf8ec;
+      border-left: 4px solid var(--stb-gold);
+      font-size: 0.86rem;
+      color: var(--stb-text);
+      line-height: 1.65;
+    }
+
+    /* UMEGA特集 */
+    .umega-box {
+      background: #fff;
+      border: 2px solid var(--stb-green);
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .umega-spec li {
+      list-style: none;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--stb-border);
+      font-size: 0.9rem;
+    }
+    @media (max-width: 860px) {
+      .umega-box { grid-template-columns: 1fr; }
+      .corp-modal { padding: 22px 20px; }
+      .corp-modal-dl { grid-template-columns: 1fr; gap: 4px 0; }
+      .corp-modal-dl dt { margin-top: 8px; }
+      .corp-modal-dl dt:first-child { margin-top: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-hero">
+    <div class="container">
+      <div class="breadcrumb">TOP &gt; 事業・全31法人一覧</div>
+      <h1>7事業セグメント・全31法人・機関</h1>
+      <p>不動産・交通・重工・宇宙からIT・エンタメ・医療・専門学校まで、常識の斜め上を支えるグループ全31組織をご紹介します。各カードをクリックすると詳細を表示します。</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="filter-bar">
+        <input type="text" id="corpSearch" class="search-input" placeholder="社名・事業キーワードで検索（例：宇宙、UMEGA、コンサル、チクパラ、専門学校…）">
+        <div class="seg-tabs" id="segTabs"></div>
+      </div>
+
+      <div style="margin-bottom:16px;font-weight:700;color:var(--stb-green);" id="corpCount">全31法人・機関を表示中</div>
+      <div class="corp-grid" id="corpGrid"></div>
+    </div>
+  </section>
+
+  <!-- 法人詳細モーダル -->
+  <div id="corpModalBackdrop" class="corp-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalCorpName" aria-hidden="true">
+    <div class="corp-modal">
+      <div class="corp-modal-head">
+        <div>
+          <span id="modalCorpSeg" class="corp-seg"></span>
+          <h2 id="modalCorpName" class="corp-modal-title"></h2>
+        </div>
+        <button type="button" id="modalCloseBtn" class="corp-modal-close" aria-label="詳細を閉じる">閉じる ✕</button>
+      </div>
+      <p id="modalCorpDesc" class="corp-modal-lead"></p>
+      <dl class="corp-modal-dl">
+        <dt>発足・設立の背景</dt>
+        <dd id="modalCorpFounded"></dd>
+        <dt>主な事業・看板企画</dt>
+        <dd id="modalCorpFlagship"></dd>
+        <dt>グループ内連携</dt>
+        <dd id="modalCorpSynergy"></dd>
+      </dl>
+      <div id="modalCorpNote" class="corp-modal-note"></div>
+    </div>
+  </div>
+
+  <!-- UMEGA特集セクション -->
+  <section id="umega" class="section section-white">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-en">SPECIAL MOBILITY PROJECT</span>
+        <h2 class="sec-title">いすゞ共同開発・天然木内装路線バス『UMEGA（ウメガ）』</h2>
+      </div>
+
+      <div class="umega-box">
+        <div>
+          <span style="background:var(--stb-green);color:#fff;font-size:0.75rem;padding:4px 10px;font-weight:700;">松竹梅車体 × 松竹梅交通 × いすゞ自動車 共同プロジェクト</span>
+          <h3 class="serif" style="font-size:1.5rem;color:var(--stb-green);margin:14px 0;">
+            いすゞ・エルガ（ERGA）をベースに、<br>松・竹・梅の天然木を内装へ贅沢に使用。
+          </h3>
+          <p style="font-size:0.92rem;color:var(--stb-gray);margin-bottom:18px;">
+            「路線バスは毎日の足だからこそ、乗るだけで少し縁起が良い空間にしたい」という会長の発案により、いすゞ自動車との共同開発が実現。ベース車両「エルガ（ERGA）」の車内手すり・床材・化粧板に本物の松の木・竹・梅の木をあしらった特別仕様バス『UMEGA』が誕生しました。
+          </p>
+          <ul class="umega-spec">
+            <li><strong>ベース車両：</strong>いすゞ自動車 大型路線バス「エルガ（ERGA）」</li>
+            <li><strong>内装架装：</strong>松竹梅車体株式会社（松・竹・梅の三銘木特別施工）</li>
+            <li><strong>運行会社：</strong>松竹梅交通株式会社（札幌市内路線を中心に運行）</li>
+            <li><strong>関連グッズ：</strong>1/43ダイキャスト模型（内装木目再現）をチクパラで販売中</li>
+          </ul>
+        </div>
+        <div>
+          <div class="img-slot" style="height:180px;">
+            <img src="../images/UMEGA.jpg" alt="特別路線バス UMEGA" onerror="this.style.display='none'">
+            <div class="img-slot-label">[画像配置枠: ../images/UMEGA.jpg]<br>緑の路線バス『UMEGA』写真</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="../js/common.js"></script>
+  <script>
+    const corporations = [
+      {
+        seg: "統括・シンクタンク",
+        name: "松竹梅ホールディングス株式会社",
+        desc: "全31法人・機関の「余計な挑戦」を統括・承認する持株会社。",
+        founded: "1969年の松竹商店創業と元親会社・松竹梅不動産の歩みを経て、2018年にグループ統括の純粋持株会社として発足。",
+        flagship: "各社から持ち込まれる「採算度外視だが妙に面白い企画」の最終決裁とグループ中期方針の策定。",
+        synergy: "松竹梅総合研究所の提言を受け、松竹梅フィナンシャルと連動して新規事業立ち上げを後押し。",
+        note: "会長・松竹梅之助の口癖は「理屈はあとからついてくる。まずは余計な方へ舵を切れ」。"
+      },
+      {
+        seg: "統括・シンクタンク",
+        name: "松竹梅総合研究所（STB総研）",
+        desc: "「誰も頼んでいない未来」を大真面目に予測・提言する頭脳集団。",
+        founded: "グループ規模の拡大に伴い、既存市場の延長線ではない未来予測を行うシンクタンクとして設立。",
+        flagship: "『向こう50年の余計な生活様式白書』『宇宙店舗出店フィージビリティ調査』などの調査レポート刊行。",
+        synergy: "調査結果を松竹梅ホールディングスや松竹梅航空宇宙科学、STBテックの企画テーマへ還元。",
+        note: "研究員の机上には、なぜか桐箱入りの雪や試作ガジェットが並んでいる。"
+      },
+
+      {
+        seg: "不動産・観光・インフラ",
+        name: "松竹梅不動産株式会社",
+        desc: "グループの源流。札幌を中心に「ちょっと癖のある物件」とビルを管理。",
+        founded: "1969年創業の荒物屋・催事事業の収益を基盤に設立され、長らくグループの元として資産を支えた源流企業。",
+        flagship: "札幌市内の松竹梅ビルをはじめ、天井が高い・階段が斜め・地下通路が長いなど個性の強い物件の企画・管理。",
+        synergy: "チクパラ各店舗の物件確保や、松竹梅エネルギー・松竹梅警備保障と連携したビル運営を実施。",
+        note: "「普通の物件は他社に任せる。うちは借りた人が思わず笑う空間を作る」がモットー。"
+      },
+      {
+        seg: "不動産・観光・インフラ",
+        name: "松竹梅観光株式会社",
+        desc: "目的地に着くことより「道中の無駄足」を重視する旅行・観光事業。",
+        founded: "創業期の「大雪山の雪」企画をきっかけに、道内各地の寄り道や体験そのものを楽しむ旅を企画する部門として発足。",
+        flagship: "あえて遠回りする路線バスツアー、チクパラ店舗巡りコース、季節ごとの珍スポット周遊プラン。",
+        synergy: "松竹梅交通の「UMEGA」車両や松竹梅物産・松竹梅食品の立ち寄り企画と組み合わせて展開。",
+        note: "行程表には「予定通り着かない可能性が高い寄り道枠」が必ず設けられている。"
+      },
+      {
+        seg: "不動産・観光・インフラ",
+        name: "松竹梅エネルギー株式会社",
+        desc: "グループ各社の過剰スペック実験を支える電力・インフラ供給会社。",
+        founded: "計算機室や試作設備の電力需要増大に対応するため、安定供給と実験電源の確保を目的に設立。",
+        flagship: "グループ施設向け電力・熱供給マネジメントおよび、高負荷テスト用電源ラインの運用。",
+        synergy: "STBエレクトロニクス・STBテックの過剰スペック試作機稼働や、松竹梅不動産のビルインフラを支える。",
+        note: "「余計な機能」を動かすための電力を安定して送り届ける縁の下の力持ち。"
+      },
+
+      {
+        seg: "モビリティ・重工・宇宙",
+        name: "STBモータース inc.",
+        desc: "会長愛用の黒塗りセダンから謎の小型車まで手掛ける自動車メーカー。",
+        founded: "グループ移動手段の独自開発と特注車両の設計・試作を担うモビリティ部門として始動。",
+        flagship: "会長専用黒塗りセダンの特注架装、狭い路地や館内移動を想定した謎の小型モビリティ試作車。",
+        synergy: "松竹梅車体・松竹梅交通と連携し、車両設計から運行・メンテナンスまでグループ内で完結。",
+        note: "ステアリング周りのスイッチ類は、なぜか「松・竹・梅」の刻印が押されがち。"
+      },
+      {
+        seg: "モビリティ・重工・宇宙",
+        name: "松竹梅車体株式会社",
+        desc: "いすゞエルガをベースに松・竹・梅の内装を施した路線バス「UMEGA」の架装など特装車両を製造。",
+        founded: "いすゞ自動車との共同企画による特別路線バス「UMEGA」の内装木工・架装を担う特装車メーカーとして設立。",
+        flagship: "いすゞ・エルガ（ERGA）をベースにした松・竹・梅天然木内装の架装施工および特装車製作。",
+        synergy: "松竹梅交通での実車運行に加え、チクパラ店頭向けの1/43ダイキャスト模型監修にも関与。",
+        note: "木の温もりと路線バスの実用性を両立させるため、職人による微調整が重ねられている。"
+      },
+      {
+        seg: "モビリティ・重工・宇宙",
+        name: "松竹梅交通株式会社",
+        desc: "緑の特別路線バス「UMEGA」とハイヤーを運行。",
+        founded: "特注車両の運行とグループ関係者・来客の移動を担う旅客輸送会社として設立。",
+        flagship: "松・竹・梅の天然木内装を施した緑の特別路線バス「UMEGA」の運行およびハイヤー事業。",
+        synergy: "松竹梅車体の車両整備・架装連携や、松竹梅観光の特別ルート運行で活躍。",
+        note: "乗降時のちょっとした高揚感を大切に、日々の街角の移動を彩る。"
+      },
+      {
+        seg: "モビリティ・重工・宇宙",
+        name: "松竹梅重工株式会社",
+        desc: "大型プラントやクレーンを製造。たまに技術転用でオーバースペック雑貨を作る。",
+        founded: "創業期の大型設備・鉄工基盤を発展させ、重工業・大型構造物領域を担う中核重工企業として確立。",
+        flagship: "大型プラント設備・クレーン装置の製造と、重工グレードの合金・機構を転用した日用品・雑貨。",
+        synergy: "松竹梅航空宇宙科学の発射・地上設備や、チクパラ向けの重厚すぎる雑貨ラインを供給。",
+        note: "「家庭用なのに重機並みの剛性がある」と評される余剰転用品がチクパラで密かに人気。"
+      },
+      {
+        seg: "モビリティ・重工・宇宙",
+        name: "松竹梅航空宇宙科学株式会社",
+        desc: "商業ロケット打上げや人工衛星を開発。「宇宙にチクパラを出店する」のが夢。",
+        founded: "地球上の店舗・事業領域を越え、軌道上や将来的な宇宙拠点での展開を見据えて設立。",
+        flagship: "小型商業ロケット・人工衛星システムの研究開発と、「宇宙チクパラ」構想の技術検証。",
+        synergy: "松竹梅重工の大型構造技術、松竹梅光学工業の観測光学系、松竹梅警備保障の施設警備と連携。",
+        note: "無重力環境でも商品が浮かびにくい陳列棚のアイデアを日々研究中。"
+      },
+
+      {
+        seg: "エレクトロニクス・IT・光学",
+        name: "STBエレクトロニクス株式会社",
+        desc: "「機能が多すぎて説明書が辞書並み」な家電・電子機器を開発。",
+        founded: "1980年代の電子機器ブームを背景に、独自仕様の家電・電子デバイスを開発するメーカーとして設立。",
+        flagship: "細かすぎる設定項目を備えた多機能家電や、用途を限定しすぎた尖りスペックの電子機器。",
+        synergy: "STBテックの組み込みソフトや松竹梅光学工業のセンサー・レンズと組み合わせ、チクパラで販売。",
+        note: "取扱説明書の分厚さは、開発チームのこだわりと情熱の比例尺とされる。"
+      },
+      {
+        seg: "エレクトロニクス・IT・光学",
+        name: "STBテック株式会社",
+        desc: "旧・松竹梅ソフトウェアコンサルティング：技術システム部門。情報専門学校卒の精鋭が実験的デバイスやシステムを開発。",
+        founded: "1982年開校の専門学校卒業生を中核に、旧・松竹梅ソフトウェアコンサルティングとして設立され、2012年に現社名へ改称。",
+        flagship: "業務システム開発、実験的ハードウェア・ガジェットの試作、社内ツールの内製開発。",
+        synergy: "松竹梅情報専門学校からの人材採用と、試作機・余剰パーツのチクパラ／Mamazon展開が軸。",
+        note: "「技術者がいないなら学校を作る」という自給自足エコシステムのエンジン役。"
+      },
+      {
+        seg: "エレクトロニクス・IT・光学",
+        name: "STBソリューションズ株式会社",
+        desc: "旧・松竹梅ソフトウェアコンサルティング：コンサルタントシステム部門。企業の悩みを解決しつつ、新しい便利（＝余計な機能）を提案するSIer。",
+        founded: "企業向けシステム導入の需要拡大に伴い、業務改善と独自提案を組み合わせるSI事業として設立。",
+        flagship: "基幹システム・業務アプリの構築と、現場が思わず二度見する補助機能・ダッシュボードの提案。",
+        synergy: "STBテックの技術基盤やSTBネットワークスの通信環境を活用し、法人向けソリューションを提供。",
+        note: "「頼まれた要件＋α」のさじ加減が腕の見せどころ。"
+      },
+      {
+        seg: "エレクトロニクス・IT・光学",
+        name: "STBネットワークス㈱",
+        desc: "グループの通信網と、Mamazonストアの裏側インフラを支える通信事業社。",
+        founded: "グループ拠点間通信の高度化とオンライン販売基盤の安定運用を目的に設立。",
+        flagship: "社内ネットワーク・クラウド基盤の運用と、Mamazon公式ストア連携システムの通信インフラ支援。",
+        synergy: "松竹梅パラダイスや松竹梅ロジスティクスと連携し、注文から出荷までのデータの流れを支える。",
+        note: "店舗の賑わいとECの注文を途切れさせないデジタルの血管。"
+      },
+      {
+        seg: "エレクトロニクス・IT・光学",
+        name: "松竹梅光学工業株式会社",
+        desc: "宇宙観測用レンズから「無駄に高精細なルーペ」まで手掛ける光学メーカー。",
+        founded: "精密光学加工とレンズ設計技術を軸に、観測機器から日常の光学アイテムまで手掛けるメーカーとして設立。",
+        flagship: "宇宙・天体観測向け光学系、高倍率・高精細ルーペ、特殊コーティングを施したレンズ製品(SYOKKOレンズ)。",
+        synergy: "松竹梅航空宇宙科学の衛星・観測機器や、STBエレクトロニクスの光学搭載機器に部品供給。",
+        note: "チクパラに並ぶルーペは「糸くずの繊維一本までくっきり見える」と一部で話題。"
+      },
+
+      {
+        seg: "エンタテインメント・メディア",
+        name: "STBエンタテインメント（旧・松竹梅芸能株式会社）",
+        desc: "グループCMやイベント出演タレント・文化人を擁する芸能プロダクション。",
+        founded: "旧・松竹梅芸能株式会社として設立され、グループ広報・イベントの活性化を担うプロダクションとして発展（2012年に現名称へ刷新）。",
+        flagship: "グループCM・店頭イベント・新店舗オープン企画へのタレント・文化人キャスティング。",
+        synergy: "松竹梅エージェンシーのキャンペーン企画やSTBミュージックの楽曲制作と連動。",
+        note: "新店舗オープンの場では、独特な挨拶や企画で会場を温めることが多い。"
+      },
+      {
+        seg: "エンタテインメント・メディア",
+        name: "STBミュージック株式会社（旧・松竹梅レコード）",
+        desc: "社歌から謎の環境音CDまで制作・配信する音楽レーベル。",
+        founded: "旧・松竹梅レコードとして発足し、社内外のサウンド制作を担う音楽レーベルとして展開（2012年に現名称へ改称）。",
+        flagship: "重厚なグループ社歌、チクパラ店内BGM、集中できるのか微妙な謎の環境音アルバム。",
+        synergy: "チクパラ店頭の音響演出やSTBインタラクティブ・エンタテインメントのゲームBGM制作に協力。",
+        note: "一度聴くと頭から離れないフレーズを生み出す作曲陣が在籍。"
+      },
+      {
+        seg: "エンタテインメント・メディア",
+        name: "STBインタラクティブ・エンタテインメント株式会社（SIEI）",
+        desc: "重厚なストーリーと無駄なやり込み要素に定評のあるゲーム開発会社。（2013年にSTBコンピュータ・エンタテインメント株式会社から名称変更）",
+        founded: "情報専門学校出身のクリエイター・エンジニアを中心に、インタラクティブコンテンツ開発会社として設立。",
+        flagship: "長大なメインストーリーに、本編と無関係なミニゲームや収集要素が大量に詰まったタイトル。",
+        synergy: "STBミュージックのサウンドやSTBテックの実験的入力デバイスとのコラボ企画を実施。",
+        note: "「クリア後のやり込み要素だけで100時間超え」といった作り込みが定番。"
+      },
+      {
+        seg: "エンタテインメント・メディア",
+        name: "松竹梅出版株式会社",
+        desc: "会長著書『私と松竹梅』をはじめ、社史・専門書・奇書を送り出す出版社。",
+        founded: "グループの経営哲学や独自企画を書籍として残し、世に問う出版部門として独立設立。",
+        flagship: "会長・松竹梅之助の著書『私と松竹梅』、グループ年史、ニッチな専門書・奇書シリーズ。",
+        synergy: "チクパラ店頭やMamazon公式ストアでの販売、松竹梅エージェンシーと連携した刊行プロモーション。",
+        note: "装丁の重厚さと箱入りの豪華さには定評がある。"
+      },
+      {
+        seg: "エンタテインメント・メディア",
+        name: "松竹梅エージェンシー株式会社",
+        desc: "「迷ったら、余計な方を買え。」などグループ全体の広告・ブランディングを統括。",
+        founded: "各事業・店舗の個性を束ね、一貫したコピーワークとビジュアル表現を発信する広告会社として設立。",
+        flagship: "「迷ったら、余計な方を買え。」「常識の斜め上、松竹梅のど真ん中。」などのスローガン・広告制作。",
+        synergy: "全31法人・機関およびチクパラ各店のプロモーション・キャンペーン設計を横断支援。",
+        note: "「余計」をいかに魅力的に見せるかに心血を注ぐコピーライターが揃う。"
+      },
+
+      {
+        seg: "商社・流通・物産・食品・物流",
+        name: "松竹梅商事株式会社",
+        desc: "国内外から「何に使うのか一瞬迷う商材」を買い付けてくる総合商社。",
+        founded: "1970年代の珍品・雑貨仕入れの経験を母体に、国内外のユニークな商材を取り扱う商社として設立。",
+        flagship: "海外のニッチな日用品・工具・雑貨の買い付けと、松・竹・梅の基準での仕分け・輸入。",
+        synergy: "松竹梅ロジスティクスで輸送し、松竹梅パラダイス（チクパラ）やMamazonの棚へ並べる。",
+        note: "買い付け担当のバイヤーは「これ、誰が買うんだろう…いや、絶対に誰かが欲しがる」という直感を重視。"
+      },
+      {
+        seg: "商社・流通・物産・食品・物流",
+        name: "松竹梅パラダイス㈱",
+        desc: "「チクパラ」運営会社。グループ技術の結晶と珍品を売る実店舗・EC部門。",
+        founded: "1989年に「松竹梅パラダイス（チクパラ）」1号店を開業した流通・リテールの中核企業。",
+        flagship: "チクパラ札幌本店・札幌2号店・イオンモール苫小牧店・東京・秋葉原店・大阪・なんば店およびMamazon公式ストアの運営。",
+        synergy: "STBテックの試作機、松竹梅食品のオリジナル商品、松竹梅出版の書籍など全グループ商材の出口として機能。",
+        note: "2027年にはチクパラ福岡中州店の開店も予定し、店舗網をさらに広げている。"
+      },
+      {
+        seg: "商社・流通・物産・食品・物流",
+        name: "松竹梅物産株式会社",
+        desc: "創業期の「大雪山の雪」をはじめ、全国の隠れた名産品・珍味を発掘する物産会社。",
+        founded: "夏場に大雪山の雪を桐箱へ詰めて本州百貨店へ届けた伝説的企画を契機に設立。",
+        flagship: "北海道をはじめ各地の個性的な特産品・珍味・季節限定企画商品の発掘と商品化。",
+        synergy: "松竹梅食品の商品開発や松竹梅観光の立ち寄り企画、チクパラの物産コーナーと連携。",
+        note: "「地域に眠る面白いものを、少し大げさなパッケージで届ける」伝統を受け継ぐ。"
+      },
+      {
+        seg: "商社・流通・物産・食品・物流",
+        name: "松竹梅食品株式会社",
+        desc: "「なぜかクセになる」オリジナル食品・飲料・保存食を開発・製造。",
+        founded: "学食・社内向けの独自レシピ開発から発展し、オリジナル食品・飲料を手掛けるメーカーとして設立。",
+        flagship: "一度食べると忘れられないクセ強スナック・飲料や、備蓄用でありながら味に凝った保存食。",
+        synergy: "松竹梅物産の原料・地域素材と組み合わせ、チクパラやMamazonで展開。",
+        note: "開発試食会では「普通においしい」では通らず、「もう一口食べたくなる引っかかり」が求められる。"
+      },
+      {
+        seg: "商社・流通・物産・食品・物流",
+        name: "松竹梅ロジスティクス株式会社",
+        desc: "宇宙部品からチクパラの割り箸1本まで確実に届ける総合物流網。",
+        founded: "繊細な企画品や店舗在庫を確実に運ぶため、グループ専用の輸送・保管ネットワークとして設立。",
+        flagship: "道内・本州間の幹線輸送、店舗配送、Mamazon公式ストア向け出荷オペレーション。",
+        synergy: "松竹梅商事・松竹梅物産・松竹梅食品・松竹梅パラダイスと直結し、サプライチェーンを支える。",
+        note: "荷姿がどれだけユニークでも、安全かつスピーディに届けるのが誇り。"
+      },
+
+      {
+        seg: "金融・警備・気象・医療・教育・財団",
+        name: "松竹梅フィナンシャル株式会社",
+        desc: "グループ内の無茶な新規事業に融資を通す、懐の深い金融会社。",
+        founded: "独自の事業計画や実験的プロジェクトに柔軟な資金支援を行うため、グループ内金融会社として設立。",
+        flagship: "新規事業・特装企画・設備投資に対する資金計画サポートおよびグループファイナンス。",
+        synergy: "松竹梅ホールディングスの承認案件と連動し、挑戦の初期フェーズを資金面から支える。",
+        note: "審査基準に「企画の面白さ・斜め上度」という独自項目があるとかないとか。"
+      },
+      {
+        seg: "金融・警備・気象・医療・教育・財団",
+        name: "松竹梅警備保障株式会社",
+        desc: "ロケット発射場からチクパラの店頭まで24時間体制で守る警備会社。",
+        founded: "店舗・施設・重要設備の安全を確保するため、24時間体制の警備・防災部門として設立。",
+        flagship: "チクパラ各店舗の施設警備、イベント警備、研究・開発拠点や発射関連施設のセキュリティ管理。",
+        synergy: "松竹梅不動産の管理物件や松竹梅航空宇宙科学の関連施設と連携し、安心・安全を守る。",
+        note: "賑やかな売り場でも冷静沈着な見守りで来店客とスタッフを守る。"
+      },
+      {
+        seg: "金融・警備・気象・医療・教育・財団",
+        name: "松竹梅気象研究所",
+        desc: "独自の気象レーダーで局地予報を研究。天気と売上の相関を分析。",
+        founded: "天候や気温の変化が来店客数や商品需要に与える影響を科学的に捉えるため設立。",
+        flagship: "局地気象データの観測・分析と、天候・気温とチクパラ売上の相関研究。",
+        synergy: "分析結果を松竹梅パラダイスの売場演出や松竹梅ロジスティクスの配送計画に活用。",
+        note: "「今日は雪が降るから桐箱アイテムの動きが良くなる」といった独自指標を研究。"
+      },
+      {
+        seg: "金融・警備・気象・医療・教育・財団",
+        name: "医療法人社団 松竹梅会",
+        desc: "グループ社員と地域住民の健康を支える病院・クリニックを運営。",
+        founded: "働く人々や地域社会が健やかに暮らせる医療基盤を整えるため、医療法人として開設。",
+        flagship: "外来診療・健康診断・予防医療を中心とした病院・クリニックの運営。",
+        synergy: "グループ全31法人・機関の従業員の健康管理や地域医療連携を担う。",
+        note: "心身ともに健やかであってこそ、余計なアイデアも冴えわたるという考えのもと運営。"
+      },
+      {
+        seg: "金融・警備・気象・医療・教育・財団",
+        name: "松竹梅情報専門学校（旧・松竹梅電子計算機専門学校）",
+        desc: "STBテックの技術者不足を補うため会長が設立。次世代の「余計を形にする人材」を育成。",
+        founded: "1982年に「松竹梅電子計算機専門学校」として開校し、2012年に現校名へ改称したグループ人材育成の要。",
+        flagship: "情報システム・プログラミング・組込み・ゲーム開発などの実践教育と、独自課題制作。",
+        synergy: "卒業生がSTBテックやSTBソリューションズ、STBインタラクティブ・エンタテインメントなどで活躍。",
+        note: "「技術者がいないなら学校を作る」という創業者の決断から生まれた象徴的な教育機関。"
+      },
+      {
+        seg: "金融・警備・気象・医療・教育・財団",
+        name: "公益財団法人 松竹梅文化振興財団",
+        desc: "伝統工芸・芸術・珍品文化の保存と研究助成を行う財団。",
+        founded: "地域文化やユニークな創作・工芸の灯を絶やさず次世代へつなぐため、公益財団法人として設立。",
+        flagship: "伝統工芸・地域芸術の保存支援、研究助成、文化展示・アーカイブ活動の推進。",
+        synergy: "松竹梅出版の文化関連書籍や、松竹梅車体の伝統木工技術とも精神的なつながりを持つ。",
+        note: "正統な伝統も、ちょっと変わった珍品文化も、どちらも大切に育てる姿勢が特徴。"
+      }
+    ];
+
+    const segments = ["すべて", ...new Set(corporations.map(c => c.seg))];
+    const urlSeg = new URLSearchParams(location.search).get("seg");
+    let activeSeg = segments.includes(urlSeg) ? urlSeg : "すべて";
+
+    const tabsEl = document.getElementById("segTabs");
+    const gridEl = document.getElementById("corpGrid");
+    const searchEl = document.getElementById("corpSearch");
+    const countEl = document.getElementById("corpCount");
+
+    const modalBackdrop = document.getElementById("corpModalBackdrop");
+    const modalCloseBtn = document.getElementById("modalCloseBtn");
+    const modalSeg = document.getElementById("modalCorpSeg");
+    const modalName = document.getElementById("modalCorpName");
+    const modalDesc = document.getElementById("modalCorpDesc");
+    const modalFounded = document.getElementById("modalCorpFounded");
+    const modalFlagship = document.getElementById("modalCorpFlagship");
+    const modalSynergy = document.getElementById("modalCorpSynergy");
+    const modalNote = document.getElementById("modalCorpNote");
+
+    let lastFocusedCard = null;
+
+    function openCorpModal(corp, triggerEl) {
+      lastFocusedCard = triggerEl || null;
+      modalSeg.textContent = corp.seg;
+      modalName.textContent = corp.name;
+      modalDesc.textContent = corp.desc;
+      modalFounded.textContent = corp.founded;
+      modalFlagship.textContent = corp.flagship;
+      modalSynergy.textContent = corp.synergy;
+      modalNote.textContent = corp.note;
+
+      modalBackdrop.classList.add("is-open");
+      modalBackdrop.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      modalCloseBtn.focus();
+    }
+
+    function closeCorpModal() {
+      modalBackdrop.classList.remove("is-open");
+      modalBackdrop.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      if (lastFocusedCard && typeof lastFocusedCard.focus === "function") {
+        lastFocusedCard.focus();
+      }
+      lastFocusedCard = null;
+    }
+
+    modalCloseBtn.addEventListener("click", closeCorpModal);
+    modalBackdrop.addEventListener("click", function(e) {
+      if (e.target === modalBackdrop) {
+        closeCorpModal();
+      }
+    });
+    document.addEventListener("keydown", function(e) {
+      if (e.key === "Escape" && modalBackdrop.classList.contains("is-open")) {
+        closeCorpModal();
+      }
+    });
+
+    function renderTabs() {
+      tabsEl.innerHTML = segments.map(s =>
+        `<button type="button" class="seg-btn ${s === activeSeg ? 'active' : ''}" data-seg="${s}">${s}</button>`
+      ).join("");
+      tabsEl.querySelectorAll(".seg-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeSeg = btn.dataset.seg;
+          renderTabs();
+          renderGrid();
+        });
+      });
+    }
+
+    function renderGrid() {
+      const q = searchEl.value.trim().toLowerCase();
+      const filtered = corporations.filter(c => {
+        const matchSeg = activeSeg === "すべて" || c.seg === activeSeg;
+        const matchText = !q ||
+          c.name.toLowerCase().includes(q) ||
+          c.desc.toLowerCase().includes(q) ||
+          c.seg.toLowerCase().includes(q) ||
+          c.flagship.toLowerCase().includes(q) ||
+          c.synergy.toLowerCase().includes(q);
+        return matchSeg && matchText;
+      });
+      countEl.textContent = `${filtered.length} 法人・機関を表示中（全31組織・クリックで詳細表示）`;
+      gridEl.innerHTML = filtered.map((c, idx) => `
+        <article class="corp-card" tabindex="0" role="button" aria-label="${c.name}の詳細を表示" data-corp-index="${idx}">
+          <div class="corp-seg">${c.seg}</div>
+          <div class="corp-name">${c.name}</div>
+          <p class="corp-desc">${c.desc}</p>
+          <span class="corp-more">詳細を見る &rarr;</span>
+        </article>
+      `).join("");
+
+      gridEl.querySelectorAll(".corp-card").forEach(card => {
+        const corp = filtered[Number(card.dataset.corpIndex)];
+        if (!corp) return;
+        card.addEventListener("click", () => openCorpModal(corp, card));
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openCorpModal(corp, card);
+          }
+        });
+      });
+    }
+
+    searchEl.addEventListener("input", renderGrid);
+    renderTabs();
+    renderGrid();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>グループ概要・理念 | 松竹梅ホールディングス株式会社</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    /* ページ内ナビゲーション */
+    .sub-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--stb-border);
+      backdrop-filter: blur(6px);
+    }
+    .sub-nav-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 24px;
+      list-style: none;
+      margin: 0;
+      padding: 14px 0;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+    .sub-nav-list a {
+      color: var(--stb-green);
+      text-decoration: none;
+      padding-bottom: 4px;
+      border-bottom: 2px solid transparent;
+    }
+    .sub-nav-list a:hover,
+    .sub-nav-list a:focus {
+      color: var(--stb-red);
+      border-bottom-color: var(--stb-red);
+    }
+
+    /* 会長挨拶・理念 */
+    .chairman-box {
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .chairman-photo .img-slot { height: 340px; border-radius: 4px; }
+    .quote-lead {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--stb-green);
+      border-left: 5px solid var(--stb-red);
+      padding-left: 18px;
+      margin-bottom: 20px;
+      line-height: 1.45;
+    }
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 28px;
+    }
+    .value-card {
+      background: #f8faf9;
+      border: 1px solid var(--stb-border);
+      border-top: 4px solid var(--stb-green);
+      padding: 20px;
+    }
+    .value-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      color: var(--stb-green);
+    }
+
+    /* 著書紹介 */
+    .book-card {
+      background: var(--stb-green-dark);
+      color: #fff;
+      padding: 40px;
+      border: 2px solid var(--stb-gold);
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .book-mockup {
+      background: linear-gradient(145deg, #134e31, #061f12);
+      border: 2px solid var(--stb-gold);
+      padding: 24px 16px;
+      text-align: center;
+      box-shadow: 10px 10px 0 var(--stb-gold);
+    }
+
+    /* 事業ポートフォリオ・7セグメント概要 */
+    .portfolio-summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+    .kpi-box {
+      background: #f4f7f5;
+      border: 1px solid var(--stb-border);
+      padding: 20px;
+    }
+    .kpi-label {
+      font-size: 0.82rem;
+      color: var(--stb-gray);
+      display: block;
+      margin-bottom: 6px;
+    }
+    .kpi-value {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--stb-green);
+    }
+    .segment-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .segment-item {
+      background: #fff;
+      border: 1px solid var(--stb-border);
+      border-top: 3px solid var(--stb-green);
+      padding: 20px;
+    }
+    .segment-item h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      color: var(--stb-green);
+    }
+    .segment-corps {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      font-size: 0.85rem;
+      color: var(--stb-text);
+      line-height: 1.65;
+    }
+
+    /* エコシステム */
+    .eco-flow {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      gap: 16px;
+      align-items: center;
+      margin-top: 28px;
+    }
+    .eco-step {
+      background: #fff;
+      border: 2px solid var(--stb-green);
+      padding: 24px;
+      height: 100%;
+    }
+    .eco-step span {
+      display: inline-block;
+      background: var(--stb-green);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 2px 10px;
+      margin-bottom: 8px;
+    }
+    .eco-arrow { font-size: 1.8rem; color: var(--stb-gold); font-weight: 900; text-align: center; }
+
+    /* 歴史沿革（チャプター開閉アコーディオン） */
+    .history-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin: 24px 0 20px;
+      padding: 14px 20px;
+      background: #eef3ef;
+      border: 1px solid var(--stb-border);
+    }
+    .history-controls-note {
+      font-size: 0.86rem;
+      color: var(--stb-green-dark);
+      font-weight: 700;
+    }
+    .history-btn-group {
+      display: flex;
+      gap: 10px;
+    }
+    .history-toggle-btn {
+      background: #fff;
+      border: 1px solid var(--stb-green);
+      color: var(--stb-green);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      cursor: pointer;
+    }
+    .history-toggle-btn:hover {
+      background: var(--stb-green);
+      color: #fff;
+    }
+
+    details.history-chapter {
+      margin-bottom: 18px;
+      background: #fff;
+      border: 1px solid var(--stb-border);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    details.history-chapter[open] {
+      border-color: var(--stb-green);
+    }
+    summary.history-chapter-summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 20px 24px;
+      background: linear-gradient(to right, #f7faf8, #ffffff);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      user-select: none;
+    }
+    summary.history-chapter-summary::-webkit-details-marker {
+      display: none;
+    }
+    summary.history-chapter-summary:hover {
+      background: #eff5f1;
+    }
+    .chapter-head-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+    .history-chapter-badge {
+      background: var(--stb-gold);
+      color: #061f12;
+      font-size: 0.76rem;
+      font-weight: 900;
+      padding: 4px 10px;
+      letter-spacing: 0.08em;
+    }
+    .chapter-title-text {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--stb-green-dark);
+    }
+    .chapter-meta {
+      font-size: 0.8rem;
+      color: var(--stb-gray);
+      margin-top: 4px;
+    }
+    .chapter-icon {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--stb-green);
+      white-space: nowrap;
+      padding: 4px 12px;
+      border: 1px solid var(--stb-green);
+      background: #fff;
+    }
+    details.history-chapter[open] .chapter-icon::after {
+      content: "閉じる ▲";
+    }
+    details.history-chapter:not([open]) .chapter-icon::after {
+      content: "展開する ▼";
+    }
+
+    .history-chapter-body {
+      padding: 24px 28px 28px;
+      border-top: 2px solid var(--stb-gold);
+      background: #fcfdfc;
+    }
+    .history-timeline {
+      position: relative;
+      padding-left: 30px;
+      border-left: 3px solid var(--stb-green);
+    }
+    .history-item {
+      position: relative;
+      background: #fff;
+      border: 1px solid var(--stb-border);
+      padding: 20px 24px;
+      margin-bottom: 18px;
+    }
+    .history-item:last-child {
+      margin-bottom: 0;
+    }
+    .history-item::before {
+      content: "";
+      position: absolute;
+      left: -38px;
+      top: 24px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--stb-red);
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 2px var(--stb-green);
+    }
+    .history-item.milestone {
+      border-left: 5px solid var(--stb-red);
+      background: #fffdfd;
+    }
+    .history-year-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .history-year {
+      display: inline-block;
+      background: var(--stb-green);
+      color: #fff;
+      font-family: 'Noto Serif JP', serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 3px 12px;
+    }
+    .history-item.milestone .history-year {
+      background: var(--stb-red);
+    }
+    .history-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--stb-green);
+      background: #eef4f0;
+      padding: 2px 10px;
+      border: 1px solid #cfe0d5;
+    }
+    .history-tag.rename {
+      color: #7c4a00;
+      background: #fdf6e7;
+      border-color: #ebd39c;
+    }
+    .history-tag.store {
+      color: #8f1d1d;
+      background: #fdeeee;
+      border-color: #f0bcbc;
+    }
+    .history-item h3 {
+      margin: 0 0 10px;
+      font-size: 1.1rem;
+      color: var(--stb-text);
+      font-family: 'Noto Serif JP', serif;
+      line-height: 1.5;
+    }
+    .history-item p {
+      margin: 0 0 10px;
+      font-size: 0.9rem;
+      color: var(--stb-gray);
+      line-height: 1.8;
+    }
+    .history-item p:last-child {
+      margin-bottom: 0;
+    }
+    .corp-highlight {
+      color: var(--stb-green-dark);
+      font-weight: 700;
+    }
+    .history-trivia {
+      margin-top: 10px;
+      padding: 10px 14px;
+      background: #f4f7f5;
+      border-left: 3px solid var(--stb-gold);
+      font-size: 0.83rem;
+      color: var(--stb-text);
+    }
+
+    /* 会社概要＆関連導線 */
+    .table-overview {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+    }
+    .table-overview th, .table-overview td {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--stb-border);
+      text-align: left;
+      font-size: 0.94rem;
+    }
+    .table-overview th {
+      width: 240px;
+      background: #eff3f0;
+      color: var(--stb-green);
+      font-weight: 700;
+    }
+    .related-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .related-links a {
+      display: inline-block;
+      padding: 10px 16px;
+      background: #fff;
+      border: 1px solid var(--stb-green);
+      color: var(--stb-green);
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .related-links a:hover {
+      background: var(--stb-green);
+      color: #fff;
+    }
+
+    @media (max-width: 900px) {
+      .chairman-box,
+      .book-card,
+      .values-grid,
+      .portfolio-summary,
+      .segment-list { grid-template-columns: 1fr; }
+      .eco-flow { grid-template-columns: 1fr; }
+      .eco-arrow { transform: rotate(90deg); }
+      summary.history-chapter-summary { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-hero">
+    <div class="container">
+      <div class="breadcrumb">TOP &gt; グループ概要・理念</div>
+      <h1>グループ概要・理念</h1>
+      <p>「常識の斜め上にこそ、商機のど真ん中がある。」— 創業者・松竹梅之助の哲学と、1969年の荒物屋から全31法人・機関へ至る軌跡をご紹介します。</p>
+    </div>
+  </div>
+
+  <!-- ページ内ナビゲーション -->
+  <nav class="sub-nav" aria-label="ページ内セクション案内">
+    <div class="container">
+      <ul class="sub-nav-list">
+        <li><a href="#chairman">会長挨拶・理念</a></li>
+        <li><a href="#portfolio">7事業セグメント・31法人</a></li>
+        <li><a href="#ecosystem">自給自足エコシステム</a></li>
+        <li><a href="#history">歴史沿革（全5章・全31法人誕生史）</a></li>
+        <li><a href="#book">著書紹介</a></li>
+        <li><a href="#profile">会社概要・関連情報</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- 会長挨拶・社名の由来・価値観 -->
+  <section id="chairman" class="section section-white">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-en">MESSAGE &amp; PURPOSE</span>
+        <h2 class="sec-title">会長挨拶 ＆ 社名の由来</h2>
+      </div>
+
+      <div class="chairman-box">
+        <div class="chairman-photo">
+          <div class="img-slot">
+            <!-- ▼ 画像貼り付け位置：会長・松竹梅之助の執務室写真 -->
+            <img src="../images/chairman.jpg" alt="松竹梅ホールディングス 会長 松竹梅之助" onerror="this.style.display='none'">
+            <div class="img-slot-label">[画像配置枠: ../images/chairman.jpg]<br>会長・松竹梅之助 執務室ポートレート</div>
+          </div>
+          <p style="margin-top:12px;font-size:0.85rem;color:var(--stb-gray);text-align:center;">
+            松竹梅ホールディングス株式会社 会長<br>
+            <strong class="serif" style="font-size:1.15rem;color:var(--stb-text);">松竹 梅之助（まつたけ うめのすけ）</strong>
+          </p>
+        </div>
+
+        <div>
+          <div class="quote-lead">「常識の斜め上にこそ、商機のど真ん中がある。」</div>
+          <p style="margin-bottom:16px;">
+            私たち松竹梅ホールディングスの社名は、私の姓名である<strong>「松竹（まつたけ） 梅之助（うめのすけ）」</strong>に由来しています。苗字の「松竹」と名前の「梅之助」を合わせ、縁起物でありながら「上・中・下のどれを選ぶか迷わせる言葉」でもある『松竹梅（しょうちくばい）』をグループ名に冠しました。
+          </p>
+          <p style="margin-bottom:16px;">
+            世の中には「安くて便利で当たり前の商品」が溢れています。しかし、誰もが同じものを売るなら、誰が「なくても困らないが、あると妙に気になるもの」を作るのでしょうか。私たちのスローガン<strong>「迷ったら、余計な方を買え。」</strong>には、松・竹・梅のどれか一つで妥協せず、一番クセの強い選択肢を面白がってほしいという願いが込められています。
+          </p>
+          <p>
+            技術者が足りなければ自ら専門学校を作って育て、理想の路線バスがなければいすゞ様と共同で松・竹・梅の木を内装に貼ったバス「UMEGA」を作る。そのすべての結晶が、皆様の身近な<strong>「チクパラ」</strong>に並んでいます。
+          </p>
+        </div>
+      </div>
+
+      <div class="values-grid">
+        <div class="value-card">
+          <h3>余計な選択肢を面白がる</h3>
+          <p style="font-size:0.88rem;color:var(--stb-gray);margin:0;">「迷ったら、余計な方を買え。」を合言葉に、日常の少し斜め上を突く企画と体験を届けます。</p>
+        </div>
+        <div class="value-card">
+          <h3>なければ自分で作る</h3>
+          <p style="font-size:0.88rem;color:var(--stb-gray);margin:0;">人材・技術・車両・売り場・ロケット・医療機関に至るまで、足りない要素はグループ内で育て・創り上げる姿勢を貫きます。</p>
+        </div>
+        <div class="value-card">
+          <h3>札幌から宇宙まで斜め上へ</h3>
+          <p style="font-size:0.88rem;color:var(--stb-gray);margin:0;">1969年に札幌の小さな荒物屋から始まった発想力を大切にしながら、店頭・EC・さらには宇宙空間へと驚きを広げます。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 事業ポートフォリオ・主要セグメント -->
+  <section id="portfolio" class="section">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-en">BUSINESS PORTFOLIO</span>
+        <h2 class="sec-title">事業ポートフォリオ（7事業セグメント・全31法人・機関）</h2>
+      </div>
+
+      <div class="portfolio-summary">
+        <div class="kpi-box">
+          <span class="kpi-label">事業セグメント数</span>
+          <span class="kpi-value">7 セグメント</span>
+        </div>
+        <div class="kpi-box">
+          <span class="kpi-label">グループ構成規模</span>
+          <span class="kpi-value">全31 法人・機関</span>
+        </div>
+        <div class="kpi-box">
+          <span class="kpi-label">主な販売チャネル</span>
+          <span class="kpi-value">チクパラ / Mamazon</span>
+        </div>
+      </div>
+
+      <div class="segment-list">
+        <div class="segment-item">
+          <h3>1. 統括・シンクタンク（2法人）</h3>
+          <p style="font-size:0.86rem;color:var(--stb-gray);margin:0;">グループ全体の無茶な挑戦を承認・統括し、誰も頼んでいない未来を大真面目に予測します。</p>
+          <ul class="segment-corps">
+            <li>松竹梅ホールディングス株式会社</li>
+            <li>松竹梅総合研究所（STB総研）</li>
+          </ul>
+        </div>
+
+        <div class="segment-item">
+          <h3>2. 不動産・観光・インフラ（3法人）</h3>
+          <p style="font-size:0.86rem;color:var(--stb-gray);margin:0;">グループの源流となる資産基盤と、道中の無駄足を重視する観光、実験を支えるエネルギー供給を担います。</p>
+          <ul class="segment-corps">
+            <li>松竹梅不動産株式会社 / 松竹梅観光株式会社 / 松竹梅エネルギー株式会社</li>
+          </ul>
+        </div>
+
+        <div class="segment-item">
+          <h3>3. モビリティ・重工・宇宙（5法人）</h3>
+          <p style="font-size:0.86rem;color:var(--stb-gray);margin:0;">特別路線バス「UMEGA」から重機、宇宙へのチクパラ出店を目指すロケット開発まで手掛けます。</p>
+          <ul class="segment-corps">
+            <li>STBモータース inc. / 松竹梅車体株式会社 / 松竹梅交通株式会社 / 松竹梅重工株式会社 / 松竹梅航空宇宙科学株式会社</li>
+          </ul>
+        </div>
+
+        <div class="segment-item">
+          <h3>4. エレクトロニクス・IT・光学（5法人）</h3>
+          <p style="font-size:0.86rem;color:var(--stb-gray);margin:0;">辞書並みの説明書の家電、実験的デバイス、通信インフラ、宇宙観測用レンズまで開発します。</p>
+          <ul class="segment-corps">
+            <li>STBエレクトロニクス株式会社 / STBテック株式会社 / STBソリューションズ株式会社 / STBネットワークス㈱ / 松竹梅光学工業株式会社</li>
+          </ul>
+        </div>
+
+        <div class="segment-item">
+          <h3>5. エンタテインメント・メディア（5法人）</h3>
+          <p style="font-size:0.86rem;color:var(--stb-gray);margin:0;">タレント・音楽・ゲーム・奇書出版・広告戦略まで、グループの世界観を多角的に発信します。</p>
+          <ul class="segment-corps">
+            <li>STBエンタテインメント / STBミュージック株式会社 / STBインタラクティブ・エンタテインメント株式会社（SIEI） / 松竹梅出版株式会社 / 松竹梅エージェンシー株式会社</li>
+          </ul>
+        </div>
+
+        <div class="segment-item">
+          <h3>6. 商社・流通・物産・食品・物流（5法人）</h3>
+          <p style="font-size:0.86rem;color:var(--stb-gray);margin:0;">珍品の買付からチクパラ運営、オリジナル食品開発、宇宙部品から割り箸1本まで届ける物流網を展開します。</p>
+          <ul class="segment-corps">
+            <li>松竹梅商事株式会社 / 松竹梅パラダイス㈱ / 松竹梅物産株式会社 / 松竹梅食品株式会社 / 松竹梅ロジスティクス株式会社</li>
+          </ul>
+        </div>
+
+        <div class="segment-item" style="grid-column: 1 / -1;">
+          <h3>7. 金融・警備・気象・医療・教育・財団（6法人・機関）</h3>
+          <p style="font-size:0.86rem;color:var(--stb-gray);margin:0;">無茶な事業を通す金融、24時間警備、局地気象分析、医療、人材育成、文化振興まで社会インフラを網羅します。</p>
+          <ul class="segment-corps">
+            <li>松竹梅フィナンシャル株式会社 / 松竹梅警備保障株式会社 / 松竹梅気象研究所 / 医療法人社団 松竹梅会 / 松竹梅情報専門学校 / 公益財団法人 松竹梅文化振興財団</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 自給自足型IT・人材戦略 -->
+  <section id="ecosystem" class="section section-white">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-en">VERTICAL INTEGRATION</span>
+        <h2 class="sec-title">「技術者がいないなら、学校を作ればいい」自給自足エコシステム</h2>
+      </div>
+      <p style="max-width:860px;color:var(--stb-gray);">
+        現在の<strong>STBテック株式会社</strong>は、かつて<strong>「松竹梅ソフトウェアコンサルティング株式会社」</strong>として創業しました。当時深刻だったエンジニア不足に対し、会長・松竹梅之助が打ち出した解決策は「自社で学校を作って育て、卒業生をそのまま雇えばいいじゃないか」という垂直統合モデルでした。
+      </p>
+
+      <div class="eco-flow">
+        <div class="eco-step">
+          <span>STEP 01 / 育成（1982年〜）</span>
+          <h3 class="serif" style="color:var(--stb-green);margin-bottom:8px;">松竹梅情報専門学校</h3>
+          <p style="font-size:0.86rem;color:var(--stb-gray);">旧・松竹梅電子計算機専門学校。現役エンジニアが「常識の斜め上」を行く実装力を叩き込みます。</p>
+        </div>
+        <div class="eco-arrow">→</div>
+        <div class="eco-step">
+          <span>STEP 02 / 開発・雇用</span>
+          <h3 class="serif" style="color:var(--stb-green);margin-bottom:8px;">STBテック株式会社</h3>
+          <p style="font-size:0.86rem;color:var(--stb-gray);">旧・松竹梅ソフトウェアコンサルティング。卒業生を積極採用し、業務システムから過剰スペック機器まで開発。</p>
+        </div>
+        <div class="eco-arrow">→</div>
+        <div class="eco-step">
+          <span>STEP 03 / 商品化・販売（1989年〜）</span>
+          <h3 class="serif" style="color:var(--stb-red);margin-bottom:8px;">チクパラ ＆ Mamazon</h3>
+          <p style="font-size:0.86rem;color:var(--stb-gray);">開発過程で生まれた謎の試作品・余剰パーツを「松竹梅パラダイス（チクパラ）」で一般消費者へ販売。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 歴史沿革（チャプター開閉式・全31法人網羅） -->
+  <section id="history" class="section">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-en">CHRONICLE &amp; HISTORY OF ALL 31 ENTITIES</span>
+        <h2 class="sec-title">松竹梅グループ 大河歴史沿革（1969年〜現在）</h2>
+      </div>
+      <p style="max-width:900px;color:var(--stb-gray);line-height:1.85;">
+        1969年、札幌の小さな荒物屋「松竹商店」の創業から始まった挑戦は、やがて不動産・物産・教育・IT・重工・モビリティ・エンタメ・金融・医療・宇宙開発へと止まることなく枝葉を広げ、<strong>7事業セグメント・全31法人・機関</strong>へと膨張しました。チャプターをクリックして、各時代の商号変更・新店舗出店・新会社設立の舞台裏をご覧ください。
+      </p>
+
+      <div class="history-controls">
+        <span class="history-controls-note">全5章・全31法人＆チクパラ出店史（各章をクリックして開閉できます）</span>
+        <div class="history-btn-group">
+          <button type="button" class="history-toggle-btn" onclick="toggleAllChapters(true)">全チャプターを展開</button>
+          <button type="button" class="history-toggle-btn" onclick="toggleAllChapters(false)">すべて折りたたむ</button>
+        </div>
+      </div>
+
+      <!-- 第一章 -->
+      <details class="history-chapter">
+        <summary class="history-chapter-summary">
+          <div>
+            <div class="chapter-head-left">
+              <span class="history-chapter-badge">CHAPTER I</span>
+              <span class="chapter-title-text">第一章：荒物屋「松竹商店」の創業と「桐箱の雪」・源流企業の誕生（1969年〜1979年）</span>
+            </div>
+            <div class="chapter-meta">主な出来事：松竹商店創業 / 大雪山の雪空輸 / 物産・商社・不動産・重工・物流・観光の設立</div>
+          </div>
+          <span class="chapter-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="history-chapter-body">
+          <div class="history-timeline">
+            <div class="history-item milestone">
+              <div class="history-year-row">
+                <span class="history-year">1969年（昭和44年）</span>
+                <span class="history-tag">創業の原点</span>
+              </div>
+              <h3>札幌市にて荒物屋「松竹商店」を創業</h3>
+              <p>
+                創業者・松竹梅之助が、北海道札幌市の一角にわずか数坪の荒物屋「松竹商店」を開業。ほうき・バケツ・縄といった日用雑貨を扱う傍ら、店頭の片隅に「用途不明だが妙に頑丈な桐箱」や「金箔貼りの豪華すぎる塵取り」など、店主独自の美意識による“余計な一品”を並べ始めました。
+              </p>
+              <p>
+                当初は近隣住民から「何屋なのかわからない店」と首を傾げられましたが、実用本位の「梅」、少し洒落た「竹」、そして誰も買わないほど過剰に豪華な「松」の三段階陳列が評判を呼び、のちにグループ全体を貫く「松・竹・梅の商品哲学」とスローガン「迷ったら、余計な方を買え。」の原点となりました。
+              </p>
+            </div>
+
+            <div class="history-item">
+              <div class="history-year-row">
+                <span class="history-year">1972年（昭和47年）</span>
+                <span class="history-tag store">店舗拡大</span>
+                <span class="history-tag rename">屋号改称</span>
+              </div>
+              <h3>札幌冬季五輪の熱気とともに店舗を拡張、「松竹梅雑貨店」へ屋号変更</h3>
+              <p>
+                札幌への観光客増加を見込み、隣接する空き倉庫を借り上げて売り場面積を3倍に拡大。屋号を自身のフルネームにちなむ「松竹梅雑貨店」へ改称し、北海道土産とも日用品ともつかないオリジナル木工品や特大熊の木彫りなどを販売して初の年商1億円を突破しました。
+              </p>
+            </div>
+
+            <div class="history-item">
+              <div class="history-year-row">
+                <span class="history-year">1973年（昭和48年）</span>
+                <span class="history-tag">伝説の奇策</span>
+                <span class="history-tag">法人設立</span>
+              </div>
+              <h3>本州百貨店への「大雪山の雪」空輸販売を契機に、<span class="corp-highlight">松竹梅物産株式会社</span>・<span class="corp-highlight">松竹梅商事株式会社</span>を設立</h3>
+              <p>
+                「札幌に余るほどあるものを、一番欲しがる場所へ一番大げさな形で届ける」という発想から、真夏の東京・大阪の老舗百貨店催事へ大雪山系の雪を特注の桐箱と断熱和紙に厳重梱包して空輸販売する奇策を敢行し、連日完売の伝説を樹立。
+              </p>
+              <p>
+                この爆発的ヒットを機に、全国の隠れた名産品や珍味を発掘する<span class="corp-highlight">松竹梅物産株式会社</span>と、国内外から「何に使うのか一瞬迷う商材」を買い付けてくる総合商社<span class="corp-highlight">松竹梅商事株式会社</span>を相次いで設立。荒物屋の仕入れ部門が独立する形で、グループ初の法人化を果たしました。
+              </p>
+            </div>
+
+            <div class="history-item">
+              <div class="history-year-row">
+                <span class="history-year">1976年（昭和51年）</span>
+                <span class="history-tag">グループ源流・元親会社</span>
+                <span class="history-tag">重工部門発足</span>
+              </div>
+              <h3>グループの元となる<span class="corp-highlight">松竹梅不動産株式会社</span>と、<span class="corp-highlight">松竹梅重工株式会社</span>の前身を発足</h3>
+              <p>
+                珍品卸売と催事事業で得た潤沢な資金をもとに札幌市中央区の土地・建物を積極取得し、グループ全体の資産と“ちょっと癖のある物件”を管理する<span class="corp-highlight">松竹梅不動産株式会社</span>を設立。後の2018年に持株会社へ移行するまで、40年以上にわたり「グループの元」として全法人の資本と拠点網を支え続けました。
+              </p>
+              <p>
+                同年、自社ビルや大型倉庫の特殊クレーン・回転陳列台を自作した鉄工部門が独立し、大型プラントや重機を手掛ける<span class="corp-highlight">松竹梅重工株式会社</span>（設立当初は松竹梅鉄工株式会社）が誕生しました。
+              </p>
+            </div>
+
+            <div class="history-item">
+              <div class="history-year-row">
+                <span class="history-year">1978年（昭和53年）</span>
+                <span class="history-tag">物流・観光ネットワーク</span>
+              </div>
+              <h3><span class="corp-highlight">松竹梅ロジスティクス株式会社</span>および<span class="corp-highlight">松竹梅観光株式会社</span>を設立</h3>
+              <p>
+                桐箱入りの雪や壊れやすい珍品を繊細かつ確実に運ぶため、自社専用保冷車と特殊梱包ノウハウを備えた<span class="corp-highlight">松竹梅ロジスティクス株式会社</span>を設立。さらに「大雪山の雪が採れる場所を顧客にも見せてあげよう」という発想から、目的地に着くことよりも“道中の無駄足と寄り道”を重視する異色の旅行会社<span class="corp-highlight">松竹梅観光株式会社</span>を立ち上げました。
+              </p>
+              <div class="history-trivia">
+                当時の人気ツアーは「札幌駅から直線距離でわずか3kmの温泉に、道内各地を12時間かけて遠回りしながら向かうミステリーバス旅」でした。
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 第二章 -->
+      <details class="history-chapter">
+        <summary class="history-chapter-summary">
+          <div>
+            <div class="chapter-head-left">
+              <span class="history-chapter-badge">CHAPTER II</span>
+              <span class="chapter-title-text">第二章：技術者自給自足エコシステムと「チクパラ」誕生の衝撃（1980年〜1989年）</span>
+            </div>
+            <div class="chapter-meta">主な出来事：1982年専門学校開校 / STBテック・家電・メディア設立 / 1989年チクパラ1号店創業</div>
+          </div>
+          <span class="chapter-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="history-chapter-body">
+          <div class="history-timeline">
+            <div class="history-item milestone">
+              <div class="history-year-row">
+                <span class="history-year">1982年（昭和57年）</span>
+                <span class="history-tag">人材育成エコシステム始動</span>
+              </div>
+              <h3><span class="corp-highlight">松竹梅電子計算機専門学校（現・松竹梅情報専門学校）</span>を開校</h3>
+              <p>
+                1980年代初頭のマイコン・オフィスコンピュータ普及期にあたり、札幌で優秀なソフトウェア技術者を確保することが困難と悟った松竹梅之助は、「技術者がいないなら、自社で学校を作って育てればいいじゃないか」と決断。1982年に<span class="corp-highlight">松竹梅電子計算機専門学校（現・松竹梅情報専門学校）</span>を開校しました。
+              </p>
+              <p>
+                単なるプログラミング技術にとどまらず、仕様書の行間を読む実装力と「誰も頼んでいない機能まで勝手に実装するサービス精神」を叩き込む独自カリキュラムは、のちにグループ全社の技術文化を決定づけました。
+              </p>
+            </div>
+
+            <div class="history-item">
+              <div class="history-year-row">
+                <span class="history-year">1984年（昭和59年）</span>
+                <span class="history-tag">食品・エネルギー多角化</span>
+              </div>
+              <h3><span class="corp-highlight">松竹梅食品株式会社</span>と<span class="corp-highlight">松竹梅エネルギー株式会社</span>を設立</h3>
+              <p>
+                専門学校生と社員の胃袋を満たす学生食堂の独自レシピから、「なぜかクセになる」オリジナル食品・飲料・長期保存食を開発・製造する<span class="corp-highlight">松竹梅食品株式会社</span>が誕生。同時に、大型計算機室の膨大な電力消費とグループ各社の過剰スペック実験を支える電力・インフラ供給会社として<span class="corp-highlight">松竹梅エネルギー株式会社</span>を設立しました。
+              </p>
+            </div>
+
+            <div class="history-item">
+              <div class="history-year-row">
+                <span class="history-year">1985年（昭和60年）</span>
+                <span class="history-tag">IT・エレクトロニクス黎明</span>
+              </div>
+              <h3><span class="corp-highlight">松竹梅ソフトウェアコンサルティング（現・STBテック株式会社およびSTBソリューションズ株式会社）</span>、<span class="corp-highlight">STBエレクトロニクス株式会社</span>を設立</h3>
+              <p>
+                専門学校の第一期・第二期卒業生が存分に腕を振るう受け皿として<span class="corp-highlight">松竹梅ソフトウェアコンサルティング株式会社（現・STBテック株式会社およびSTBソリューションズ株式会社）</span>を設立。さらに「機能が多すぎて取扱説明書が辞書並みに分厚い」家電・電子機器を開発する<span class="corp-highlight">STBエレクトロニクス株式会社</span>を立ち上げ、ハードとソフトの両面で“過剰品質”を追求する体制が整いました。
+              </p>
+            </div>
+
+            <div class="history-item">
+              <div class="history-year-row">
+                <span class="history-year">1987年（昭和62年）</span>
+                <span class="history-tag">広告・芸能・音楽メディア参入</span>
+              </div>
+              <h3><span class="corp-highlight">松竹梅エージェンシー株式会社</span>、<span class="corp-highlight">松竹梅芸能（現・STBエンタテインメント）</span>、<span class="corp-highlight">松竹梅レコード（現・STBミュージック）</span>を設立</h3>
+              <p>
+                独特すぎる製品群の魅力を世間に伝えるため、グループ全体の広告・ブランディングを統括する<span class="corp-highlight">松竹梅エージェンシー株式会社</span>を設立。あわせて自社CMや店頭イベントに出演するタレント・文化人を擁する<span class="corp-highlight">松竹梅芸能株式会社（現・STBエンタテインメント）</span>、社歌から謎の環境音CDまで制作する<span class="corp-highlight">松竹梅レコード（現・STBミュージック株式会社）</span>を一挙に立ち上げました。
+              </p>
+            </div>
+
+            <div class="history-item milestone">
+              <div class="history-year-row">
+                <span class="history-year">1989年（平成元年）</span>
+                <span class="history-tag store">チクパラ1号店創業</span>
+              </div>
+              <h3><span class="corp-highlight">松竹梅パラダイス㈱</span>を設立し、名物店舗「チクパラ」1号店（札幌本店）を創業</h3>
+              <p>
+                平成幕開けの1989年、STBテックやSTBエレクトロニクスが開発した試作品・余剰在庫、松竹梅商事や松竹梅物産が買い付けた珍品、松竹梅食品のオリジナル菓子を一堂に集めた体験型総合ストアを運営する<span class="corp-highlight">松竹梅パラダイス㈱</span>を創業。
+              </p>
+              <p>
+                旧「松竹梅百貨雑貨店」を全面改装してオープンした「チクパラ札幌本店」は、迷路のような「松竹梅三段階売り場」と、店内BGMに会長の格言やSTBミュージックの楽曲が鳴り響くカオスな空間が話題を呼び、開店初日から入場制限がかかるほどの社会現象となりました。
+              </p>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 第三章 -->
+      <details class="history-chapter">
+        <summary class="history-chapter-summary">
+          <div>
+            <div class="chapter-head-left">
+              <span class="history-chapter-badge">CHAPTER III</span>
+              <span class="chapter-title-text">第三章：道内多店舗展開・出版・金融・気象・ゲーム・光学への膨張（1990年〜1999年）</span>
+            </div>
+            <div class="chapter-meta">主な出来事：狸小路店・新千歳空港店出店 / 金融・警備・気象研 / STB総研・松竹梅出版 / SIEI・光学工業設立</div>
+          </div>
+          <span class="chapter-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="history-chapter-body">
+          <div class="history-timeline">
+            <div class="history-item">
+              <div class="history-year-row">
+                <span class="history-year">1991年（平成3年）</span>
+                <span class="history-tag">金融・警備・気象の独自インフラ</span>
+              </div>
+              <h3><span class="corp-highlight">松竹梅フィナンシャル株式会社</span>、<span class="corp-highlight">松竹梅警備保障株式会社</span>、<span class="corp-highlight">松竹梅気象研究所</span>を設立</h3>
+              <p>
+                バブル崩壊後の慎重な金融情勢の中、「他行が貸さないなら自前で融資網を持とう」という発想から、グループ内の無茶な新規事業計画に“面白いから”という理由で融資を通す懐の深い金融会社<span class="corp-highlight">松竹梅フィナンシャル株式会社</span>を設立。
+              </p>
+              <p>
+                さらにチクパラ店頭の珍品やグループ施設を24時間体制で守る<span class="corp-highlight">松竹梅警備保障株式会社</span>、独自レーダーで局地予報を行い天気とチクパラ売上の相関を分析する<span class="corp-highlight">松竹梅気象研究所</span>を開設しました。
+              </p>
+            </div>
+
+            <div class="history-item">
+              <div class="history-year-row">
+                <span class="history-year">1993年（平成5年）</span>
+                <span class="history-tag store">店舗展開</span>
+              </div>
+              <h3>「チクパラ札幌2号店（旧・チクパラ・狸小路パラダイス館）」と「チクパラ新千歳空港店」を出店</h3>
+              <p>
+                札幌本店の混雑緩和と道内各地・空港利用客の取り込みを狙い、狸小路に「チクパラ・狸小路パラダイス館（現・チクパラ札幌2号店）」と「チクパラ新千歳空港店」をオープン。新千歳空港店は長年にわたり空の玄関口で珍品・余剰ガジェットを発信し、のちにテナント契約満了をもって惜しまれつつ閉店しました。
+              </p>
+            </div>
+
+            <div class="history-item">
+              <div class="history-year-row">
+                <span class="history-year">1994年（平成6年）</span>
+                <span class="history-tag">出版・学術シンクタンク</span>
+              </div>
+              <h3><span class="corp-highlight">松竹梅出版株式会社</span>と<span class="corp-highlight">松竹梅総合研究所（STB総研）</span>を設立、社史『私と松竹梅』を刊行</h3>
+              <p>
+                「誰も頼んでいない未来」を大真面目に予測・提言する頭脳集団として<span class="corp-highlight">松竹梅総合研究所（STB総研）</span>を設立。同時に出版部門を<span class="corp-highlight">松竹梅出版株式会社</span>として独立させ、会長著書『私と松竹梅』初版を刊行し、チクパラ各店にて「鈍器級ハードカバー」として山積み販売を開始しました。
+              </p>
+            </div>
+
+            <div class="history-item">
+              <div class="history-year-row">
+                <span class="history-year">1997年（平成9年）</span>
+                <span class="history-tag">ゲーム・光学技術への進出</span>
+              </div>
+              <h3><span class="corp-highlight">STBインタラクティブ・エンタテインメント株式会社（SIEI）</span>と<span class="corp-highlight">松竹梅光学工業株式会社</span>を設立</h3>
+              <p>
+                松竹梅情報専門学校のゲーム開発専攻卒業生を中心に、重厚なストーリーと無駄なやり込み要素に定評のあるゲーム開発会社<span class="corp-highlight">STBインタラクティブ・エンタテインメント株式会社（SIEI）</span>を設立。同年、光学機器の精密加工技術を追求し、「無駄に高精細なルーペ」から天体望遠鏡レンズまで手掛ける<span class="corp-highlight">松竹梅光学工業株式会社</span>もグループに加わりました。
+              </p>
+            </div>
+
+            <div class="history-item">
+              <div class="history-year-row">
+                <span class="history-year">1999年（平成11年）</span>
+                <span class="history-tag store">本州初進出</span>
+                <span class="history-tag rename">屋号改称</span>
+              </div>
+              <h3>チクパラ創業10周年で「チクパラ東京・秋葉原電気街店（現・チクパラ東京・秋葉原店）」を出店</h3>
+              <p>
+                創業10周年の節目として本州初進出を果たし、秋葉原に店舗を開設。電気街の文脈に寄せた初期の店名から、グループ商材の総合展開に合わせて現在の「チクパラ東京・秋葉原店」へと名称を整理しました。
+              </p>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 第四章 -->
+      <details class="history-chapter">
+        <summary class="history-chapter-summary">
+          <div>
+            <div class="chapter-head-left">
+              <span class="history-chapter-badge">CHAPTER IV</span>
+              <span class="chapter-title-text">第四章：特注バス「UMEGA」運行・医療＆財団設立とブランド大刷新（2000年〜2014年）</span>
+            </div>
+            <div class="chapter-meta">主な出来事：モビリティ3社設立とバスUMEGA / 医療法人・財団設立 / STBブランド統一・大阪なんば店出店</div>
+          </div>
+          <span class="chapter-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="history-chapter-body">
+          <div class="history-timeline">
+            <div class="history-item">
+              <div class="history-year-row">
+                <span class="history-year">2003年（平成15年）</span>
+                <span class="history-tag">モビリティ事業群の確立</span>
+              </div>
+              <h3><span class="corp-highlight">松竹梅車体株式会社</span>・<span class="corp-highlight">松竹梅交通株式会社</span>・<span class="corp-highlight">STBモータース inc.</span>による特別路線バス「UMEGA」運行開始</h3>
+              <p>
+                いすゞ自動車「エルガ」をベースに本物の松・竹・梅の木を内装に架装する特装車両メーカー<span class="corp-highlight">松竹梅車体株式会社</span>と、緑の特別路線バス「UMEGA」およびハイヤーを運行する<span class="corp-highlight">松竹梅交通株式会社</span>を設立。さらに会長愛用の黒塗りセダンから謎の超小型車まで手掛ける自動車メーカー<span class="corp-highlight">STBモータース inc.</span>も始動し、グループ独自のモビリティ体制が完成しました。
+              </p>
+            </div>
+
+            <div class="history-item">
+              <div class="history-year-row">
+                <span class="history-year">2007年（平成19年）</span>
+                <span class="history-tag">医療・文化貢献</span>
+              </div>
+              <h3><span class="corp-highlight">医療法人社団 松竹梅会</span>および<span class="corp-highlight">公益財団法人 松竹梅文化振興財団</span>を設立</h3>
+              <p>
+                グループ社員と地域住民の健康を24時間体制で支える病院・クリニックを運営する<span class="corp-highlight">医療法人社団 松竹梅会</span>を開設。あわせて、伝統工芸・芸術・珍品文化の保存と研究助成を行う<span class="corp-highlight">公益財団法人 松竹梅文化振興財団</span>を設立し、社会貢献と文化継承の基盤を築きました。
+              </p>
+            </div>
+
+            <div class="history-item">
+              <div class="history-year-row">
+                <span class="history-year">2011年（平成23年）</span>
+                <span class="history-tag">デジタル・通信基盤</span>
+              </div>
+              <h3><span class="corp-highlight">STBネットワークス㈱</span>を設立</h3>
+              <p>
+                グループ全体の高速通信網と将来のECインフラを支える通信事業社<span class="corp-highlight">STBネットワークス㈱</span>を立ち上げました。
+              </p>
+            </div>
+
+            <div class="history-item">
+              <div class="history-year-row">
+                <span class="history-year">2012年（平成24年）</span>
+                <span class="history-tag rename">グループ一斉社名・校名変更</span>
+                <span class="history-tag store">関西初出店</span>
+              </div>
+              <h3>グループ各社を「STB」ブランドへ統一改称、同時に「チクパラ大阪・なんば店」を出店</h3>
+              <p>
+                次世代のグローバル＆デジタル展開を見据え、グループ内の教育・開発・メディア各社の名称を一斉に刷新。教育機関は<span class="corp-highlight">松竹梅電子計算機専門学校</span>から<span class="corp-highlight">松竹梅情報専門学校</span>へ、開発会社は<span class="corp-highlight">松竹梅ソフトウェアコンサルティング</span>から分割し<span class="corp-highlight">STBテック株式会社</span>および<span class="corp-highlight">STBソリューションズ株式会社</span>へ、メディア部門は<span class="corp-highlight">松竹梅芸能</span>から<span class="corp-highlight">STBエンタテインメント</span>へ、<span class="corp-highlight">松竹梅レコード</span>から<span class="corp-highlight">STBミュージック株式会社</span>へとそれぞれ商号・校名変更を実施しました。
+              </p>
+              <p>
+                同年には関西圏初の旗艦店として「チクパラ大阪・なんば店」もオープンし、東西主要都市を網羅する店舗網が整いました。
+              </p>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- 第五章 -->
+      <details class="history-chapter">
+        <summary class="history-chapter-summary">
+          <div>
+            <div class="chapter-head-left">
+              <span class="history-chapter-badge">CHAPTER V</span>
+              <span class="chapter-title-text">第五章：宇宙開発への挑戦・持株会社移行とデジタル展開（2015年〜現在）</span>
+            </div>
+            <div class="chapter-meta">主な出来事：松竹梅航空宇宙科学設立 / 2018年松竹梅ホールディングス移行 / Mamazon公式ストア展開</div>
+          </div>
+          <span class="chapter-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="history-chapter-body">
+          <div class="history-timeline">
+            <div class="history-item">
+              <div class="history-year-row">
+                <span class="history-year">2015年（平成27年）</span>
+                <span class="history-tag">フロンティア事業</span>
+              </div>
+              <h3>「宇宙にチクパラを出店する」ため、<span class="corp-highlight">松竹梅航空宇宙科学株式会社</span>を設立</h3>
+              <p>
+                「地上と北海道の次は、いよいよ宇宙だ」という会長の号令のもと、商業ロケット打上げや人工衛星開発を手掛ける<span class="corp-highlight">松竹梅航空宇宙科学株式会社</span>を設立。<span class="corp-highlight">松竹梅重工株式会社</span>の大型発射設備、<span class="corp-highlight">松竹梅光学工業株式会社</span>の衛星搭載レンズ、<span class="corp-highlight">松竹梅警備保障株式会社</span>の発射場警備などグループ総力戦で宇宙開発に挑んでいます。
+              </p>
+            </div>
+
+            <div class="history-item milestone">
+              <div class="history-year-row">
+                <span class="history-year">2016年（平成28年）</span>
+                <span class="history-tag rename">純粋持株会社体制へ移行</span>
+              </div>
+              <h3>親会社・松竹梅不動産から再編し、<span class="corp-highlight">松竹梅ホールディングス株式会社</span>を設立</h3>
+              <p>
+                1969年の松竹商店創業から半世紀の節目を前に、親会社である<span class="corp-highlight">松竹梅不動産株式会社</span>を中心とした資本構造を再編し、全31法人・機関の「余計な挑戦」を統括・承認する純粋持株会社<span class="corp-highlight">松竹梅ホールディングス株式会社</span>を設立。7事業セグメント・全31法人・機関による現在のコングロマリット体制が確立しました。
+              </p>
+            </div>
+
+            <div class="history-item">
+              <div class="history-year-row">
+                <span class="history-year">2019年（令和元年）</span>
+                <span class="history-tag store">EC事業本格化</span>
+              </div>
+              <h3>Mamazon内に<span class="corp-highlight">松竹梅パラダイス㈱</span>公式ストア「チクパラ」を開設</h3>
+              <p>
+                <span class="corp-highlight">STBネットワークス㈱</span>の通信インフラと<span class="corp-highlight">松竹梅ロジスティクス株式会社</span>の配送網を掛け合わせ、大手ECモール「Mamazon」内に公式ストアを開設。実店舗に足を運べない全国のファンへ向けて、STBテック製の個性派デバイスや松竹梅出版の書籍、限定グッズの全国配送を本格化させました。
+              </p>
+            </div>
+
+            <div class="history-item">
+              <div class="history-year-row">
+                <span class="history-year">2025年（令和7年）</span>
+                <span class="history-tag store">道内新店舗開店</span>
+              </div>
+              <h3>「チクパライオンモール苫小牧店」が開店</h3>
+              <p>
+                2025年、道央・胆振エリアの新たな拠点として「チクパライオンモール苫小牧店」が開店。札幌本店やチクパラ札幌2号店（旧・チクパラ・狸小路パラダイス館）の空気感を受け継ぎつつ、ショッピングモールならではの立ち寄りやすさと「松・竹・梅」のクセの強い品揃えを融合させ、地域の日常に“余計な面白さ”を届ける店舗として始動しました。
+              </p>
+            </div>
+
+            <div class="history-item">
+              <div class="history-year-row">
+                <span class="history-year">2027年（令和9年・予定）</span>
+                <span class="history-tag store">九州初進出予定</span>
+              </div>
+              <h3>「チクパラ福岡中州店」が2027年に開店予定</h3>
+              <p>
+                札幌本店、チクパラ札幌2号店、チクパライオンモール苫小牧店、チクパラ東京・秋葉原店、チクパラ大阪・なんば店、そしてMamazon公式ストアに続く新たな展開として、2027年には九州・中州エリアにチクパラ史上最大級店舗「チクパラ福岡中州店」を開店予定です。
+              </p>
+            </div>
+
+            <div class="history-item">
+              <div class="history-year-row">
+                <span class="history-year">現在（2020年代後半〜）</span>
+                <span class="history-tag">オムニチャネル＆宇宙リテール構想</span>
+              </div>
+              <h3>実店舗・Mamazon・宇宙開発が連動する次世代「松竹梅エコシステム」へ</h3>
+              <p>
+                札幌本店をはじめとする各地の「チクパラ」とMamazon公式ストア、そして<span class="corp-highlight">松竹梅航空宇宙科学株式会社</span>による商業衛星・宇宙店舗計画が同時進行中。「迷ったら、余計な方を買え。」の精神のもと、全31法人・機関が一丸となって次の半世紀へと歩み続けています。
+              </p>
+            </div>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- 著書紹介 -->
+  <section id="book" class="section section-white">
+    <div class="container">
+      <div class="book-card">
+        <div class="book-mockup">
+          <div style="font-size:0.7rem;color:var(--stb-gold-light);letter-spacing:0.15em;">松竹梅出版株式会社 刊</div>
+          <div class="serif" style="font-size:1.35rem;font-weight:900;margin:12px 0;color:#fff;">私と松竹梅</div>
+          <div style="font-size:0.75rem;color:#dce5df;line-height:1.5;">〜札幌の小さな荒物屋から「大雪山の雪を売る」巨大コングロマリットへの軌跡〜</div>
+          <div style="margin-top:16px;padding-top:10px;border-top:1px solid var(--stb-gold);font-size:0.75rem;color:var(--stb-gold-light);">
+            著：松竹 梅之助<br>豪華箱入り上製本
+          </div>
+        </div>
+        <div>
+          <span style="background:var(--stb-red);color:#fff;font-size:0.75rem;padding:3px 10px;font-weight:700;">グループ必読書・鈍器級ハードカバー</span>
+          <h3 class="serif" style="font-size:1.5rem;margin:12px 0;color:var(--stb-gold-light);">
+            『私と松竹梅 〜札幌の小さな荒物屋から「大雪山の雪を売る」巨大コングロマリットへの軌跡〜』
+          </h3>
+          <p style="font-size:0.93rem;color:#e6ede9;margin-bottom:16px;">
+            1969年創業の地・札幌の小さな荒物屋時代、夏場に本州の百貨店へ「大雪山の雪を桐箱に詰めて売った」伝説の奇策から、7事業セグメント・全31法人・機関へと膨張した経営史までを全680ページに凝縮。「常識の斜め上にこそ、商機のど真ん中がある。」というグループの根本理念が初めて提言された一冊です。
+          </p>
+          <p style="font-size:0.85rem;color:var(--stb-gold-light);">
+            ※ 豪華箱入り上製本・初回限定「会長の余計な格言しおり（箔押し仕様）」付。Mamazon「チクパラ公式ストア」およびチクパラ店頭にて山積み販売中。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 会社概要テーブル＆関連情報 -->
+  <section id="profile" class="section">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-en">CORPORATE PROFILE</span>
+        <h2 class="sec-title">会社概要</h2>
+      </div>
+      <table class="table-overview">
+        <tr><th>商号</th><td>松竹梅ホールディングス株式会社（SHOCHIKUBAI HOLDINGS CO., LTD.）</td></tr>
+        <tr><th>創業</th><td>1969年（昭和44年）※前身・松竹商店創業</td></tr>
+        <tr><th>会長</th><td>松竹 梅之助（まつたけ うめのすけ）</td></tr>
+        <tr><th>本社所在地</th><td>〒060-0000 北海道札幌市中央区松竹梅通1-1 松竹梅ビル（チクパラ札幌本店隣接）</td></tr>
+        <tr><th>コーポレートスローガン</th><td>迷ったら、余計な方を買え。 / 常識の斜め上、松竹梅のど真ん中。</td></tr>
+        <tr><th>グループ構成</th><td>7事業セグメント・全31法人・機関（元親会社：松竹梅不動産株式会社）</td></tr>
+        <tr><th>主要事業</th><td>全31法人・機関の「余計な挑戦」の統括・承認およびグループ全体の経営戦略策定</td></tr>
+      </table>
+
+      <div class="related-links" aria-label="関連ページ・セクションへのリンク">
+        <a href="#chairman">会長メッセージ・理念へ</a>
+        <a href="#portfolio">7事業セグメント・31法人一覧へ</a>
+        <a href="#ecosystem">STBテック・育成体制へ</a>
+        <a href="#history">歴史沿革（全5章）へ</a>
+        <a href="#book">刊行物・著書情報へ</a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function toggleAllChapters(openState) {
+      document.querySelectorAll('details.history-chapter').forEach(function(el) {
+        el.open = openState;
+      });
+    }
+  </script>
+  <script src="../js/common.js"></script>
+</body>
+</html>

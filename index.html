@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>松竹梅ホールディングス株式会社 | 迷ったら、余計な方を買え。</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .hero-main {
+      position: relative;
+      background: var(--stb-green-dark);
+      color: #fff;
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      opacity: 0.45;
+    }
+    .hero-bg img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(6,36,21,0.95) 0%, rgba(6,36,21,0.72) 55%, rgba(6,36,21,0.25) 100%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 64px 24px;
+      width: 100%;
+    }
+    .hero-badge {
+      display: inline-block;
+      border: 1px solid var(--stb-gold);
+      color: var(--stb-gold-light);
+      padding: 4px 14px;
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      margin-bottom: 20px;
+    }
+    .hero-catch {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(2.1rem, 4.5vw, 3.6rem);
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 20px;
+    }
+    .hero-sub {
+      font-size: 1.05rem;
+      max-width: 640px;
+      color: #e4ebe7;
+      margin-bottom: 32px;
+    }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    /* ニュースティッカー・一覧 */
+    .news-list { border-top: 1px solid var(--stb-border); }
+    .news-row {
+      display: grid;
+      grid-template-columns: 120px 140px 1fr;
+      gap: 16px;
+      padding: 18px 8px;
+      border-bottom: 1px solid var(--stb-border);
+      align-items: center;
+    }
+    .news-row:hover { background: #f0f4f1; }
+    .news-date { font-size: 0.88rem; color: var(--stb-gray); font-weight: 700; }
+    .news-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 3px 10px;
+      background: var(--stb-green);
+      color: #fff;
+      border-radius: 2px;
+    }
+    .news-tag.red { background: var(--stb-red); }
+    .news-tag.gold { background: var(--stb-gold); color: var(--stb-green-dark); }
+
+    /* ピックアップ3カラム */
+    .pickup-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .pickup-card {
+      background: #fff;
+      border: 1px solid var(--stb-border);
+      display: flex;
+      flex-direction: column;
+    }
+    .pickup-card .img-slot { height: 210px; border: none; border-bottom: 1px solid var(--stb-border); }
+    .pickup-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+    .pickup-cat { font-size: 0.75rem; font-weight: 700; color: var(--stb-red); margin-bottom: 6px; }
+    .pickup-body h3 { font-family: 'Noto Serif JP', serif; font-size: 1.2rem; color: var(--stb-green); margin-bottom: 10px; }
+    .pickup-body p { font-size: 0.88rem; color: var(--stb-gray); margin-bottom: 20px; flex: 1; }
+    .pickup-link { font-size: 0.88rem; font-weight: 700; color: var(--stb-green); }
+
+    @media (max-width: 860px) {
+      .news-row { grid-template-columns: 1fr; gap: 6px; }
+      .pickup-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ヒーロービジュアル -->
+  <section class="hero-main">
+    <div class="hero-bg img-slot">
+      <!-- ▼ 画像貼り付け位置①：バス・黒塗り・ロケット・ビル群のメインキービジュアル -->
+      <img src="images/hero-main.jpg" alt="松竹梅ホールディングス グループイメージ" onerror="this.style.display='none'">
+      <div class="img-slot-label">[メインビジュアル配置枠: images/hero-main.jpg]<br>バス・黒塗り・ロケット・ビル群の合成画像を配置</div>
+    </div>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge">SHOCHIKUBAI HOLDINGS | 全31法人・機関</div>
+      <h1 class="hero-catch">迷ったら、余計な方を買え。<br><span style="font-size:0.62em;color:var(--stb-gold-light);">バスも、黒塗りも、宇宙も、専門学校も。</span></h1>
+      <p class="hero-sub">
+        札幌の小さな荒物屋から始まった松竹梅グループは、不動産・交通・重工・宇宙開発からIT・医療・専門学校、そして「チクパラ」まで全31法人・機関で常識の斜め上を走ります。
+      </p>
+      <div class="hero-actions">
+        <a href="Group/" class="btn-gold">全31グループ企業一覧を見る →</a>
+        <a href="Products/" class="btn-primary" style="border-color:#fff;">チクパラ＆Mamazon商品カタログ</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ニュースリリース -->
+  <section class="section section-white">
+    <div class="container">
+      <div class="sec-head" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;">
+        <div>
+          <span class="sec-en">NEWS RELEASE</span>
+          <h2 class="sec-title">ニュースリリース</h2>
+        </div>
+        <a href="IRRecruit/#ir" style="font-weight:700;font-size:0.9rem;color:var(--stb-green);">IR・プレスリリース一覧 →</a>
+      </div>
+
+      <div class="news-list">
+        <a href="Products/#shops" class="news-row">
+          <span class="news-date">2026.12.10</span>
+          <span class="news-tag red">チクパラ事業</span>
+          <span>松竹梅パラダイス（チクパラ）札幌本店が「劇的改装オープン」いたしました</span>
+        </a>
+        <a href="Products/#shops" class="news-row">
+          <span class="news-date">2026.11.22</span>
+          <span class="news-tag red">新規出店</span>
+          <span>「松竹梅パラダイス イオンモール苫小牧店」グランドオープンのお知らせ</span>
+        </a>
+        <a href="Group/#umega" class="news-row">
+          <span class="news-date">2026.10.15</span>
+          <span class="news-tag">モビリティ</span>
+          <span>いすゞ自動車共同開発・松竹梅天然木内装路線バス『UMEGA』増車運行開始</span>
+        </a>
+        <a href="About/#book" class="news-row">
+          <span class="news-date">2026.09.01</span>
+          <span class="news-tag gold">松竹梅出版</span>
+          <span>会長・松竹梅之助 著『私と松竹梅』（豪華箱入り上製本・格言しおり付）重版決定</span>
+        </a>
+        <a href="About/#ecosystem" class="news-row">
+          <span class="news-date">2026.08.18</span>
+          <span class="news-tag">IT・教育</span>
+          <span>松竹梅情報専門学校×STBテック「卒業即・余計な開発プロジェクト配属コース」新設</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ピックアップ事業 -->
+  <section class="section">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-en">FEATURED STORIES</span>
+        <h2 class="sec-title">松竹梅グループを象徴する3つの柱</h2>
+      </div>
+
+      <div class="pickup-grid">
+        <article class="pickup-card">
+          <div class="img-slot">
+            <!-- ▼ 画像貼り付け位置②：会長・松竹梅之助ポートレート -->
+            <img src="images/chairman.jpg" alt="会長 松竹 梅之助" onerror="this.style.display='none'">
+            <div class="img-slot-label">[画像配置枠: images/chairman.jpg]<br>会長・松竹梅之助の執務室写真</div>
+          </div>
+          <div class="pickup-body">
+            <span class="pickup-cat">FOUNDER &amp; PHILOSOPHY</span>
+            <h3>会長・松竹 梅之助の哲学</h3>
+            <p>苗字「松竹」＋名前「梅之助」から名付けられた巨大グループ。「大雪山の雪を売る」原点から生まれた経営哲学とは。</p>
+            <a href="About/#chairman" class="pickup-link">会長挨拶・著書紹介を読む →</a>
+          </div>
+        </article>
+
+        <article class="pickup-card">
+          <div class="img-slot">
+            <!-- ▼ 画像貼り付け位置③：チクパラ店舗外観 -->
+            <img src="images/shop-honten.jpg" alt="チクパラ札幌本店" onerror="this.style.display='none'">
+            <div class="img-slot-label">[画像配置枠: images/shop-honten.jpg]<br>チクパラ札幌本店 外観写真</div>
+          </div>
+          <div class="pickup-body">
+            <span class="pickup-cat">CONSUMER &amp; EC</span>
+            <h3>チクパラ ＆ Mamazon公式ストア</h3>
+            <p>往年のDOS/Vパラダイスへの敬意から生まれた「松竹梅パラダイス（チクパラ）」。全31社の過剰技術が日用雑貨に集結。</p>
+            <a href="Products/" class="pickup-link">店舗案内・商品一覧を見る →</a>
+          </div>
+        </article>
+
+        <article class="pickup-card">
+          <div class="img-slot">
+            <!-- ▼ 画像貼り付け位置④：金色家紋・31グループ一覧グラフィック -->
+            <img src="images/banner-31group.jpg" alt="全31グループ企業群" onerror="this.style.display='none'">
+            <div class="img-slot-label">[画像配置枠: images/banner-31group.jpg]<br>金色家紋・31グループバナー</div>
+          </div>
+          <div class="pickup-body">
+            <span class="pickup-cat">CONGLOMERATE</span>
+            <h3>全31法人・松竹梅ホールディングス</h3>
+            <p>日常に溶け込む珍品から宇宙ロケット開発まで全31社を網羅。</p>
+            <a href="Group/" class="pickup-link">全31法人を検索する →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/common.js"></script>
+</body>
+</html>

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>チクパラ（松竹梅パラダイス）・商品一覧 | 松竹梅ホールディングス株式会社</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .store-group-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.15rem;
+      color: var(--stb-green-dark);
+      border-left: 4px solid var(--stb-green);
+      padding-left: 12px;
+      margin: 28px 0 16px;
+    }
+    .store-group-title:first-of-type {
+      margin-top: 8px;
+    }
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+    .shop-card {
+      background: #fff;
+      border: 1px solid var(--stb-border);
+      display: flex;
+      flex-direction: column;
+    }
+    .shop-card.is-closed {
+      opacity: 0.78;
+      background: #f7f8f7;
+    }
+    .shop-card.is-upcoming {
+      border-color: var(--stb-gold);
+    }
+    .shop-card .img-slot { height: 220px; border: none; }
+    .shop-info { padding: 22px; flex: 1; }
+    .shop-status {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      margin-bottom: 8px;
+      background: var(--stb-green);
+      color: #fff;
+    }
+    .shop-status.closed {
+      background: #666;
+      color: #fff;
+    }
+    .shop-status.upcoming {
+      background: var(--stb-red);
+      color: #fff;
+    }
+    .shop-info h3 { font-family: 'Noto Serif JP', serif; color: var(--stb-green); margin-bottom: 8px; font-size: 1.05rem; }
+    .shop-info p { font-size: 0.86rem; color: var(--stb-gray); line-height: 1.7; margin: 0; }
+
+    .ba-banner {
+      background: #fff;
+      border: 2px solid var(--stb-gold);
+      padding: 28px;
+      margin-top: 32px;
+    }
+    .ba-banner .img-slot { height: 370px; margin-top: 16px; }
+
+    /* 商品グリッド・ページネーション */
+    .seg-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .seg-btn {
+      padding: 7px 14px; font-size: 0.82rem; font-weight: 700;
+      border: 1px solid var(--stb-green); background: #fff; color: var(--stb-green); cursor: pointer;
+    }
+    .seg-btn.active, .seg-btn:hover { background: var(--stb-green); color: #fff; }
+
+    .prod-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+    }
+    .prod-card {
+      background: #fff;
+      border: 1px solid var(--stb-border);
+      display: flex;
+      flex-direction: column;
+    }
+    .prod-img { height: 200px; border: none; border-bottom: 1px solid var(--stb-border); }
+    .prod-badge {
+      position: absolute;
+      top: 10px; left: 10px; z-index: 3;
+      background: var(--stb-red); color: #fff;
+      font-size: 0.72rem; font-weight: 700; padding: 3px 10px;
+    }
+    .prod-body { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+    .prod-meta { font-size: 0.75rem; color: var(--stb-gray); margin-bottom: 4px; }
+    .prod-title { font-family: 'Noto Serif JP', serif; font-size: 1.08rem; color: var(--stb-green); margin-bottom: 6px; }
+    .prod-maker { font-size: 0.78rem; font-weight: 700; color: var(--stb-gold); background: #f8f6f0; padding: 3px 8px; margin-bottom: 10px; }
+    .prod-desc { font-size: 0.85rem; color: var(--stb-gray); flex: 1; margin-bottom: 16px; }
+    .prod-footer {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding-top: 12px; border-top: 1px solid var(--stb-border);
+    }
+    /* 価格はすべてオープン価格扱い */
+    .prod-price {
+      font-size: 0;
+      color: var(--stb-red);
+    }
+    .prod-price::after {
+      content: "オープン価格";
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+    .prod-link-btn {
+      display: inline-block;
+      padding: 7px 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      background: var(--stb-green);
+      color: #fff;
+      border: 1px solid var(--stb-green);
+      transition: background 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+    .prod-link-btn:hover {
+      background: var(--stb-red);
+      border-color: var(--stb-red);
+      color: #fff;
+    }
+
+    .pagination {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 44px;
+      flex-wrap: wrap;
+    }
+    .page-btn {
+      padding: 10px 16px;
+      border: 1px solid var(--stb-green);
+      background: #fff;
+      color: var(--stb-green);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .page-btn.active { background: var(--stb-green); color: #fff; }
+    .page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* 商品画像（通常時：枠いっぱいにトリミング表示） */
+    .prod-img .prod-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ブランク画像（チクパラロゴ）表示時：ロゴ全体が切れないよう余白を持たせて中央配置 */
+    .prod-img .prod-photo.is-blank {
+      object-fit: contain;
+      background-color: #F9F8F6;
+      padding: 14px;
+    }
+
+    /* ブランク画像時に破線枠を消して実店舗ECサイト風の見た目に整える */
+    .prod-img:has(.is-blank) {
+      border-style: solid;
+      border-color: var(--stb-border);
+      background: #F9F8F6;
+    }
+
+    @media (max-width: 900px) { .shop-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <div class="page-hero">
+    <div class="container">
+      <div class="breadcrumb">TOP &gt; チクパラ・商品一覧</div>
+      <h1>松竹梅パラダイス（チクパラ）</h1>
+      <p>常識の斜め上、松竹梅のど真ん中。チクパラ。「いつもの暮らしに、ひとさじの狂気とパラダイスを。」— グループ31社の技術と珍品が集う実験的ショップ。北海道から全国へ。全品オープン価格。</p>
+    </div>
+  </div>
+
+  <!-- 商品カタログ（10件ページネーション） -->
+  <section id="catalog" class="section">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-en">MAMAZON OFFICIAL STORE &amp; CATALOG</span>
+        <h2 class="sec-title">チクパラ取扱・Mamazon出品商品一覧（全23点）</h2>
+      </div>
+
+      <div id="productCats" class="seg-tabs"></div>
+      <div id="productCount" style="margin-bottom:16px;font-weight:700;color:var(--stb-green);"></div>
+      <div id="productGrid" class="prod-grid"></div>
+      <div id="pagination" class="pagination"></div>
+    </div>
+  </section>
+
+  <!-- 実店舗案内 -->
+  <section id="shops" class="section section-white">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-en">STORE NETWORK</span>
+        <h2 class="sec-title">チクパラ店舗のご案内</h2>
+      </div>
+
+      <h3 class="store-group-title">営業中の店舗</h3>
+      <div class="shop-grid">
+        <div class="shop-card">
+          <div class="img-slot">
+            <img src="../images/shop-honten.jpg" alt="チクパラ札幌本店" onerror="this.style.display='none'">
+            <div class="img-slot-label">[画像配置枠: ../images/shop-honten.jpg]<br>チクパラ札幌本店 外観写真</div>
+          </div>
+          <div class="shop-info">
+            <span class="shop-status">営業中</span>
+            <h3>チクパラ札幌本店</h3>
+            <p>1989年創業の総本山。2026年の劇的改装を経て生まれ変わったフラッグシップ店舗で、日用雑貨・珍品・掘り出し物から会長著書までフルラインナップで展開。</p>
+          </div>
+        </div>
+
+        <div class="shop-card">
+          <div class="img-slot">
+            <img src="../images/shop-sapporo2.jpg" alt="チクパラ札幌2号店" onerror="this.style.display='none'">
+            <div class="img-slot-label">[画像配置枠: ../images/shop-sapporo2.jpg]<br>チクパラ札幌2号店 外観写真</div>
+          </div>
+          <div class="shop-info">
+            <span class="shop-status">営業中</span>
+            <h3>チクパラ札幌2号店（旧・チクパラ・狸小路パラダイス館）</h3>
+            <p>狸小路エリアで親しまれてきた店舗の系譜を受け継ぐ都市型店舗。STBテックの試作ガジェットや限定コラボ雑貨を中心に展示販売。2022年に狸小路商店街内からすぐそばの南4条へ移転</p>
+          </div>
+        </div>
+
+        <div class="shop-card">
+          <div class="img-slot">
+            <img src="../images/shop-tomakomai.jpg" alt="チクパライオンモール苫小牧店" onerror="this.style.display='none'">
+            <div class="img-slot-label">[画像配置枠: ../images/shop-tomakomai.jpg]<br>チクパライオンモール苫小牧店 写真</div>
+          </div>
+          <div class="shop-info">
+            <span class="shop-status">営業中</span>
+            <h3>チクパライオンモール苫小牧店</h3>
+            <p>2025年開店の道央・胆振拠点。「常識の斜め上を、お買い物ついでに。」モール内でも気軽に珍品に触れられる店舗として展開中。</p>
+          </div>
+        </div>
+
+        <div class="shop-card">
+          <div class="img-slot">
+            <img src="../images/shop-akihabara.jpg" alt="チクパラ東京・秋葉原店" onerror="this.style.display='none'">
+            <div class="img-slot-label">[画像配置枠: ../images/shop-akihabara.jpg]<br>チクパラ東京・秋葉原店 外観写真</div>
+          </div>
+          <div class="shop-info">
+            <span class="shop-status">営業中</span>
+            <h3>チクパラ東京・秋葉原店（旧・チクパラ東京・秋葉原電気街店）</h3>
+            <p>1999年に出店した本州初拠点。電気街由来の名称から改称し、実験的デバイスやクセの強いアイテムを全国へ発信。2024年に改装</p>
+          </div>
+        </div>
+
+        <div class="shop-card">
+          <div class="img-slot">
+            <img src="../images/shop-namba.jpg" alt="チクパラ大阪・なんば店" onerror="this.style.display='none'">
+            <div class="img-slot-label">[画像配置枠: ../images/shop-namba.jpg]<br>チクパラ大阪・なんば店 外観写真</div>
+          </div>
+          <div class="shop-info">
+            <span class="shop-status">営業中</span>
+            <h3>チクパラ大阪・なんば店</h3>
+            <p>2012年オープンの関西拠点。なんばの活気とともに、松・竹・梅の三段階品揃えと余計な面白さを届けています。</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="store-group-title">閉店済み店舗・開店予定店舗</h3>
+      <div class="shop-grid">
+        <div class="shop-card is-closed">
+          <div class="img-slot">
+            <img src="../images/shop-chitose.jpg" alt="チクパラ新千歳空港店" onerror="this.style.display='none'">
+            <div class="img-slot-label">[画像配置枠: ../images/shop-chitose.jpg]<br>チクパラ新千歳空港店 アーカイブ写真</div>
+          </div>
+          <div class="shop-info">
+            <span class="shop-status closed">閉店済み</span>
+            <h3>チクパラ新千歳空港店</h3>
+            <p>テナント契約満了のため閉店しました。長年のご利用ありがとうございました。</p>
+          </div>
+        </div>
+
+        <div class="shop-card is-upcoming">
+          <div class="img-slot">
+            <img src="../images/shop-nakasu.jpg" alt="チクパラ福岡中州店" onerror="this.style.display='none'">
+            <div class="img-slot-label">2027年開店予定！</div>
+          </div>
+          <div class="shop-info">
+            <span class="shop-status upcoming">2027年 開店予定</span>
+            <h3>チクパラ福岡中州店</h3>
+            <p>2027年2月上旬、九州・中州エリアにチクパラ最大級のビック店舗が新たに出店。続報をお待ちください。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="ba-banner">
+        <h3 class="serif" style="color:var(--stb-green);">札幌本店 劇的改装オープン（BEFORE / AFTER）</h3>
+        <p style="font-size:0.88rem;color:var(--stb-gray);">1989年創業期の懐かしい店舗から、和モダンなフラッグシップストアへと進化しました。</p>
+        <div class="img-slot">
+          <img src="../images/shop-before-after.jpg" alt="札幌本店 劇的改装ビフォーアフター" onerror="this.style.display='none'">
+          <div style="width: 2400px; height: 800px;" class="img-slot-label">[画像配置枠: ../images/shop-before-after.jpg]<br>札幌本店 BEFORE / AFTER 比較画像</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/products.js"></script>
+</body>
+</html>
